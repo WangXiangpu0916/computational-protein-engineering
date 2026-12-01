@@ -1,29 +1,29 @@
-1. **PET 水解酶景观的局部粗糙度对测量波动有多敏感？ / How sensitive are estimates of local ruggedness in the PET hydrolase fitness landscape to measurement variability?**\
-   用 `cutinase_lase` 的角质酶序列比对建立固定近邻图，从 `cutinase_fitness.csv` 的三次 A260 技术重复中每次留出一次，用其余两次的均值重算局部 Dirichlet 能量，交付各序列的粗糙度排名变化图，以及三次分析中始终位居前 10% 的序列清单。
+1. **NK 适应度景观中的内插与外推 / Interpolation and extrapolation on NK fitness landscapes**\
+   读取 `nk-ml` 的 K=0 和 K=3 两份完整序列–适应度表，按序列对齐两份数据，并计算各序列到参考序列 `AAAAAA` 的突变距离。用单、双突变训练岭回归和随机森林，交付同层留出与三突变外推的性能对比图和指标表（Pearson 相关系数、均方根误差），同时保存带距离的完整数据表供第 2 项使用。
 
-2. **离已测序列越远，LASE 预测 PET 水解酶活性还有优势吗？ / Does LASE retain its advantage in predicting PET hydrolase activity as sequence distance from measured variants increases?**\
-   使用 `cutinase_lase` 的角质酶序列、实测 A260 均值和预训练权重，按测试序列到最近训练序列的距离分组，交付 LASE 回归、独热编码回归和最近邻活性预测的误差曲线，以及各距离区间的样本数与平均绝对误差表。
+2. **NK 基因型图的局部适应度峰 / Local fitness peaks in NK genotype graphs**\
+   从第 1 项的完整数据表中，为两个 K 值取相同的完整组合子空间，将仅相差一个位点的序列连边。保存节点、边及相邻序列的适应度差，交付局部峰清单、计数表和邻边适应度差分布图。
 
 3. **集中采样会改变对适应度景观粗糙区域的判断吗？ / Does clustered sampling change which regions of a fitness landscape appear rugged?**\
-   从 `nk-ml` 的模拟序列与适应度表中选取一个完整的组合子空间，在相同样本量下分别均匀抽样和围绕少数亲本集中抽样，交付两种策略相对完整景观的粗糙度排名一致性图，以及因缺少邻居而无法评估的节点比例表。
+   用第 2 项的完整图和邻边适应度差计算各节点的平均平方差，得到局部粗糙度的参考排名。在相同样本量下，分别均匀抽样和围绕少数亲本集中抽样，复用同一计算方法评价两种策略，交付抽样排名与参考排名的一致性对比图，以及因缺少邻居而无法评估的节点比例表。
 
-4. **NK 适应度景观中的内插与外推 / Interpolation and extrapolation on NK fitness landscapes**\
-   使用 `nk-ml` 中 K=0 和 K=3 的两份序列–适应度表，以单、双突变序列训练岭回归和随机森林，分别测试同层留出序列和未见的三突变序列，交付按 K、模型和测试层汇总的 Pearson 相关系数与均方根误差表，以及内插与外推的性能对比图。
+4. **角质酶祖先序列重建 / Ancestral sequence reconstruction of cutinases**\
+   从 `cutinase_lase` 的 `extant_alignment.fasta` 整理出去空位、去重的现生角质酶序列全集，保存为 FASTA 供第 8 项使用。选取其中 12–20 条重新比对、建树，交付子集的多序列比对、Newick 树、一个内部节点的祖先序列 FASTA 和逐位点氨基酸后验概率表。
 
 5. **用 LASE 表征预测 PET 水解酶活性 / Predicting PET hydrolase activity with LASE embeddings**\
-   从 `cutinase_lase` 的角质酶 FASTA、实测 A260 均值和家族预训练权重出发，在相同的数据划分下比较独热编码与 LASE 表征，交付两种表征按实验活性着色的 PCA 图，以及同一岭回归模型在两种表征上的 Spearman 相关系数与平均绝对误差表。
+   将 `cutinase_lase` 的实验序列 FASTA、作者比对和 `cutinase_fitness.csv` 按名称关联，并核对去空位序列。保留三次 A260 读数及其均值，把相同序列分在同一折，提取独热编码与预训练 LASE 表征并用相同的岭回归流程评估。交付按活性着色的 PCA 图、Spearman 相关系数与平均绝对误差表，并保存样本表、表征、折号和逐序列留出预测供后续复用。
 
-6. **角质酶祖先序列重建 / Ancestral sequence reconstruction of cutinases**\
-   从 `cutinase_lase` 的 `extant_alignment.fasta` 选取 12–20 条现生角质酶同源序列，重新比对、建树并推断一个内部节点的祖先状态，交付多序列比对、Newick 树、该节点的祖先序列 FASTA 和逐位点氨基酸后验概率表。
+6. **离已测序列越远，LASE 预测 PET 水解酶活性还有优势吗？ / Does LASE retain its advantage in predicting PET hydrolase activity as sequence distance from measured variants increases?**\
+   读取第 5 项的独热编码、折号、A260 均值和两种回归模型的留出预测，计算对齐序列的独热编码距离矩阵。对每条测试序列，只在该折训练集中寻找最近邻，以其活性作第三条预测基线。保存距离矩阵，交付三种方法按最近训练序列距离分组的误差曲线，以及各组的样本数与平均绝对误差表。
 
-7. **从零训练小型蛋白质 Transformer / Training a small protein Transformer from scratch**\
-   用 `extant_alignment.fasta` 中去除比对空位的现生角质酶序列训练掩码语言模型，再用 `cutinase_fitness.csv` 的实验序列和 A260 标签评价表征，交付验证损失曲线，以及同一模型在随机初始化和训练后对活性的预测误差对照表。
+7. **PET 水解酶景观的局部粗糙度对测量波动有多敏感？ / How sensitive are estimates of local ruggedness in the PET hydrolase fitness landscape to measurement variability?**\
+   用第 6 项的距离矩阵建立固定近邻图，每条唯一序列作为一个节点。读取第 5 项保留的三次 A260 技术重复，每次留出一次测量，用其余读数计算各节点的平均活性并重算局部 Dirichlet 能量，交付粗糙度排名变化图，以及三次分析中始终位居前 10% 的序列清单。
 
-8. **NK 基因型图的局部适应度峰 / Local fitness peaks in NK genotype graphs**\
-   从 `nk-ml` 的 K=0 和 K=3 景观中取相同的完整组合子空间，将仅相差一个位点的序列连边，交付各子空间的局部峰清单与计数表，以及相邻序列适应度差异的分布图。
+8. **从零训练小型蛋白质 Transformer / Training a small protein Transformer from scratch**\
+   用第 4 项的现生角质酶序列全集训练小型掩码语言模型，排除与下游测试序列完全相同的训练记录。将随机初始化和训练后的模型分别用于第 5 项的实验序列，复用其 A260 标签、折号和岭回归评估代码，交付验证损失曲线与训练前后的活性预测误差对照表。
 
 9. **祖先 PET 水解酶的残基接触网络 / Residue contact networks in an ancestral PET hydrolase**\
-   使用 PDB 条目 8ETY 中 A 链的 Cα 原子坐标，在 6 Å 和 8 Å 两种距离阈值下分别构建残基接触网络，交付两套链内接触残基对列表，以及各残基接触数和排名随阈值变化的对照表。
+   使用 PDB 条目 8ETY 中 A 链的 Cα 原子坐标，计算一次链内残基距离矩阵，再分别以 6 Å 和 8 Å 筛选接触。交付两套接触残基对列表，以及各残基接触数和排名随阈值变化的对照表。
 
 10. **用 ESM-2 表征预测绿色荧光蛋白亮度 / Predicting green fluorescent protein brightness with ESM-2 embeddings**\
-    以 Sarkisyan 等人的 avGFP 变体序列、参考序列和实测荧光亮度为数据，用独热编码与预训练的 ESM-2 8M 分别表示变体，交付按变体到参考序列的突变距离分层的亮度预测误差表与对比图。
+    以 Sarkisyan 等人的 avGFP 参考序列、变体序列和实测荧光亮度为输入，用独热编码和预训练 ESM-2 8M 分别表示变体。沿用第 5 项的回归评估代码和第 6 项的分组误差统计，这次按变体到 GFP 参考序列的突变距离分组，交付亮度预测误差表与对比图。

@@ -1,0 +1,6 @@
+# Preserve published file bytes on checkout, including on Windows.
+nk/** -text
+cutinase/** -text
+8ETY/** -text
+avGFP/** -text
+esm2_8M/** -text
