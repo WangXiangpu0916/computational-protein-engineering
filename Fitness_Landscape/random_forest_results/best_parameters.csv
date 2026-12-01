@@ -1,0 +1,3 @@
+k,max_features,min_samples_leaf,n_estimators,random_state,n_train,cv_seed,cv_folds,mean_cv_rmse
+0,0.5,1,200,42,324,42,5,0.04088720270555905
+3,0.5,1,200,42,324,42,5,0.11107536601835503
