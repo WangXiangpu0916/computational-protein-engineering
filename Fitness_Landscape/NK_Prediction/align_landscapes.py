@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RAW_DIR = HERE.parent / "raw_data" / "nk"
+RAW_DIR = HERE.parents[1] / "raw_data" / "nk"
 OUTPUT = HERE / "aligned_landscapes.csv"
 REFERENCE = "AAAAAA"
 

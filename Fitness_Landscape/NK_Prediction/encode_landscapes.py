@@ -41,6 +41,6 @@ if __name__ == "__main__":
     )
     print(f"Saved X {X.shape}, y_k0 {y_k0.shape}, y_k3 {y_k3.shape} to {output}")
 
-with np.load(output) as data:
-    for key in data.files:
-        print(key, data[key].shape, data[key].dtype)
+    with np.load(output) as data:
+        for key in data.files:
+            print(key, data[key].shape, data[key].dtype)

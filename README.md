@@ -1,8 +1,13 @@
-1. **NK 适应度景观中的内插与外推 / Interpolation and extrapolation on NK fitness landscapes**\
+1. **[NK 适应度景观中的内插与外推 / Interpolation and extrapolation on NK fitness landscapes](Fitness_Landscape/NK_Prediction/)**\
    读取 `nk-ml` 的 K=0 和 K=3 两份完整序列–适应度表，按序列对齐两份数据，并计算各序列到参考序列 `AAAAAA` 的突变距离。用单、双突变训练岭回归和随机森林，交付同层留出与三突变外推的性能对比图和指标表（Pearson 相关系数、均方根误差），同时保存带距离的完整数据表供第 2 项使用。
 
 2. **NK 基因型图的局部适应度峰 / Local fitness peaks in NK genotype graphs**\
-   从第 1 项的完整数据表中，为两个 K 值取相同的完整组合子空间，将仅相差一个位点的序列连边。保存节点、边及相邻序列的适应度差，交付局部峰清单、计数表和邻边适应度差分布图。
+   使用第 1 项完整数据表中的全部 46,656 条序列，为两个 K 值共建一张基因型图，将仅相差一个位点的序列连边。保存节点、边及相邻序列的适应度差，交付局部峰清单、计数表和邻边适应度差分布图。
+   适应度严格高于全部 30 个单突变邻居的序列为局部峰。以各景观的全部 46,656 个节点为分母，K=0 仅有 1 个峰（密度 0.00214%，适应度 1.000），K=3 有 275 个峰（密度 0.58942%）。见[局部峰清单](Fitness_Landscape/Genotype_Graph/local_peaks.csv)、[峰密度及适应度统计](Fitness_Landscape/Genotype_Graph/local_peak_counts.csv)和[邻边适应度绝对差分布图](Fitness_Landscape/Genotype_Graph/abs_delta_distribution.png)。
+
+   K=3 的峰适应度范围为 0.6860–1.0000，均值为 0.8510，总体标准差为 0.0607，中位数为 0.8523。中间 50% 的峰位于 0.8132–0.8898。见[K=3 峰适应度直方图](Fitness_Landscape/Genotype_Graph/local_peak_fitness_k3.png)。
+
+   **实验局限性**在于每个 K 值只分析了一个景观实现（`k0_r0.csv` 和 `k3_r0.csv`，均为 replicate 0）。K=3 的 275 个峰都来自同一个实现。估计景观间的变异、判断峰密度差异在其他实现中是否稳定，需要每个 K 值的多个独立 replicate。
 
 3. **集中采样会改变对适应度景观粗糙区域的判断吗？ / Does clustered sampling change which regions of a fitness landscape appear rugged?**\
    用第 2 项的完整图和邻边适应度差计算各节点的平均平方差，得到局部粗糙度的参考排名。在相同样本量下，分别均匀抽样和围绕少数亲本集中抽样，复用同一计算方法评价两种策略，交付抽样排名与参考排名的一致性对比图，以及因缺少邻居而无法评估的节点比例表。

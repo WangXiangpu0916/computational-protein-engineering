@@ -1,0 +1,6 @@
+﻿Metric,Full space K=0,Full space K=3
+Mean absolute difference,0.07715710678494328,0.12455453428039065
+Median absolute difference,0.0718806257137998,0.103446708026764
+Population standard deviation of absolute differences,0.055331022830421364,0.09687779752738307
+95th percentile of absolute differences,0.17604596128385852,0.3129110547485508
+Mean squared difference,0.00901474121488375,0.024899139663561633
