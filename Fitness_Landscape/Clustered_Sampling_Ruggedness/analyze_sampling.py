@@ -17,12 +17,14 @@ LANDSCAPES = (0, 3)
 
 def local_scores(n, source, target, squared):
     degree = np.bincount(source, minlength=n) + np.bincount(target, minlength=n)
-    scores = np.full((n, squared.shape[1]), np.nan)
+    msfd = np.full((n, squared.shape[1]), np.nan)
+    lde = np.full_like(msfd, np.nan)
     for col, weights in enumerate(squared.T):
         total = (np.bincount(source, weights, minlength=n)
                  + np.bincount(target, weights, minlength=n))
-        np.divide(total, degree, out=scores[:, col], where=degree > 0)
-    return degree, scores
+        np.divide(total, degree, out=msfd[:, col], where=degree > 0)
+        np.divide(total, degree + 1, out=lde[:, col], where=degree > 0)
+    return degree, msfd, lde
 
 
 def clustered_sample(letters, parents, rng):
@@ -45,7 +47,7 @@ def plot_agreement(trials):
             ax.scatter(i + np.linspace(-.13, .13, len(values)), values,
                        alpha=.55, s=12, color=color)
         ax.set(xticks=[0, 1], xticklabels=["Uniform", "Clustered"], title=f"K = {k}",
-               ylim=(0, 1), axisbelow=True)
+               ylim=(min(0, trials.spearman.min()) - .04, 1), axisbelow=True)
         ax.grid(axis="y", alpha=.25)
         ax.spines[["right", "top"]].set_visible(False)
     axes[0].set_ylabel("Spearman correlation with full-graph scores")
@@ -65,13 +67,19 @@ def main():
     if min(source.min(), target.min()) < 0 or not np.isfinite(squared).all() or (squared < 0).any():
         raise ValueError("Invalid endpoints or squared differences in edges.csv")
     n = len(nodes)
-    degree, reference = local_scores(n, source, target, squared)
+    degree, reference, reference_lde = local_scores(n, source, target, squared)
     np.testing.assert_array_equal(degree, nodes.degree)
+    np.testing.assert_array_equal(degree, 30)
+    np.testing.assert_allclose(reference_lde, reference * 30 / 31, atol=0)
     np.testing.assert_allclose(reference.mean(axis=0), squared.mean(axis=0))
     ref_table = pd.DataFrame(index=nodes.index)
+    global_n = int(np.ceil(n / 10))
+    global_top = np.zeros(reference.shape, dtype=bool)
     for col, k in enumerate(LANDSCAPES):
         ref_table[f"ruggedness_k{k}"] = reference[:, col]
         ref_table[f"rank_k{k}"] = ref_table[f"ruggedness_k{k}"].rank(ascending=False)
+        positions = pd.Series(reference[:, col]).nlargest(global_n).index
+        global_top[positions, col] = True
     ref_table.to_csv(HERE / "reference_ranks.csv")
 
     letters = np.array([list(seq) for seq in nodes.index])
@@ -86,25 +94,51 @@ def main():
             selected[sample] = True
             assert selected.sum() == SAMPLE_SIZE
             retained = selected[source] & selected[target]
-            neighbors, observed = local_scores(n, source[retained], target[retained], squared[retained])
+            neighbors, observed, observed_lde = local_scores(
+                n, source[retained], target[retained], squared[retained])
             eligible = neighbors > 0
+            eligible_ids = np.flatnonzero(eligible)
             count = int(eligible.sum())
             top_n = int(np.ceil(count / 10))
             for col, k in enumerate(LANDSCAPES):
-                scores = pd.DataFrame({"full": reference[eligible, col], "sample": observed[eligible, col]})
+                scores = pd.DataFrame({"full": reference[eligible, col], "sample": observed[eligible, col]},
+                                      index=eligible_ids)
                 # The same node order breaks any tie at the top-decile boundary.
                 top_full = scores.nlargest(top_n, "full").index
                 top_sample = scores.nlargest(top_n, "sample").index
+                sampled_hits = int(global_top[sample, col].sum())
+                evaluable_hits = int(global_top[eligible, col].sum())
+                identified_hits = int(global_top[top_sample, col].sum())
+                assert identified_hits <= evaluable_hits <= sampled_hits <= global_n
+                rho_msfd = scores["full"].rank().corr(scores["sample"].rank())
+                rho_lde = pd.Series(reference_lde[eligible, col]).rank().corr(
+                    pd.Series(observed_lde[eligible, col]).rank())
                 records.append({
                     "trial": trial, "strategy": strategy, "k": k,
                     "parents": " ".join(nodes.index[parents]) if strategy == "Clustered" else "",
                     "sampled_nodes": SAMPLE_SIZE, "evaluable_nodes": count,
                     "isolated_fraction": 1 - count / SAMPLE_SIZE,
-                    "spearman": scores["full"].rank().corr(scores["sample"].rank()),
+                    "spearman": rho_msfd, "spearman_lde": rho_lde,
+                    "lde_minus_msfd": rho_lde - rho_msfd,
                     "top_decile_overlap": len(top_full.intersection(top_sample)) / top_n,
+                    "global_top_nodes": global_n, "called_nodes": top_n,
+                    "global_top_sampled": sampled_hits, "global_top_evaluable": evaluable_hits,
+                    "global_top_identified": identified_hits,
+                    "sampling_recall": sampled_hits / global_n, "identification_recall": identified_hits / global_n,
                 })
     trials = pd.DataFrame(records)
     trials.to_csv(HERE / "sampling_trials.csv", index=False, float_format="%.8g")
+    recall = trials.groupby(["k", "strategy"]).agg(
+        global_top_nodes=("global_top_nodes", "first"), mean_sampled_hits=("global_top_sampled", "mean"),
+        min_sampled_hits=("global_top_sampled", "min"), max_sampled_hits=("global_top_sampled", "max"),
+        mean_evaluable_hits=("global_top_evaluable", "mean"), mean_called_nodes=("called_nodes", "mean"),
+        mean_identified_hits=("global_top_identified", "mean"), mean_sampling_recall=("sampling_recall", "mean"),
+        mean_identification_recall=("identification_recall", "mean"))
+    recall.to_csv(HERE / "global_recall.csv", float_format="%.8g")
+    sensitivity = trials.groupby(["k", "strategy"]).agg(
+        median_spearman_msfd=("spearman", "median"), median_spearman_lde=("spearman_lde", "median"),
+        median_within_trial_change=("lde_minus_msfd", "median"))
+    sensitivity.to_csv(HERE / "normalization_sensitivity.csv", float_format="%.8g")
     # Coverage depends only on the shared genotype graph.
     coverage = trials.loc[trials.k == 0].groupby("strategy").agg(
         trials=("trial", "size"), sampled_per_trial=("sampled_nodes", "first"),

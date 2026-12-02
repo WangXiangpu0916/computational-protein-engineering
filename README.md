@@ -9,8 +9,12 @@
 
    **实验局限性**在于每个 K 值只分析了一个景观实现（`k0_r0.csv` 和 `k3_r0.csv`，均为 replicate 0）。K=3 的 275 个峰都来自同一个实现。估计景观间的变异、判断峰密度差异在其他实现中是否稳定，需要每个 K 值的多个独立 replicate。
 
-3. **集中采样会改变对适应度景观粗糙区域的判断吗？ / Does clustered sampling change which regions of a fitness landscape appear rugged?**\
+3. **[集中采样会改变对适应度景观粗糙区域的判断吗？ / Does clustered sampling change which regions of a fitness landscape appear rugged?](Fitness_Landscape/Clustered_Sampling_Ruggedness/)**\
    用第 2 项的完整图和邻边适应度差计算各节点的平均平方差，得到局部粗糙度的参考排名。在相同样本量下，分别均匀抽样和围绕少数亲本集中抽样，复用同一计算方法评价两种策略，交付抽样排名与参考排名的一致性对比图，以及因缺少邻居而无法评估的节点比例表。
+
+   每次抽取 1,000 个节点，重复 40 次。在各自可评估的节点中，均匀采样与集中采样的 Spearman 相关系数中位数分别为 0.158 和 0.415（K=0）、0.305 和 0.633（K=3）。均匀采样中平均 52.39% 的已采节点缺少已采邻居，集中采样中为 0%。见[排名一致性对比图](Fitness_Landscape/Clustered_Sampling_Ruggedness/rank_agreement.png)和[邻居覆盖统计](Fitness_Landscape/Clustered_Sampling_Ruggedness/neighbor_coverage.csv)。
+
+   以完整景观中最粗糙的 4,666 个节点为目标，K=3 下均匀与集中采样平均分别采到 2.189% 和 2.183%，经抽样排名实际识别出 0.361% 和 1.208%。完整图的 MSFD 分母为 30，LDE 分母为 31。在抽样子图按实际邻居数调整后，两个景观上集中与均匀采样的 Spearman 中位数之差随指标变化均小于 0.005。见[全局召回统计](Fitness_Landscape/Clustered_Sampling_Ruggedness/global_recall.csv)和[归一化敏感性统计](Fitness_Landscape/Clustered_Sampling_Ruggedness/normalization_sensitivity.csv)。
 
 4. **角质酶祖先序列重建 / Ancestral sequence reconstruction of cutinases**\
    从 `cutinase_lase` 的 `extant_alignment.fasta` 整理出去空位、去重的现生角质酶序列全集，保存为 FASTA 供第 8 项使用。选取其中 12–20 条重新比对、建树，交付子集的多序列比对、Newick 树、一个内部节点的祖先序列 FASTA 和逐位点氨基酸后验概率表。

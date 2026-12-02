@@ -1,0 +1,5 @@
+k,strategy,median_spearman_msfd,median_spearman_lde,median_within_trial_change
+0,Clustered,0.41539192,0.41303558,-0.0019369819
+0,Uniform,0.1580283,0.15082189,-0.0012352614
+3,Clustered,0.63320925,0.62980127,-0.0021031521
+3,Uniform,0.30453806,0.30405383,-0.0032507854

@@ -1,0 +1,5 @@
+k,strategy,global_top_nodes,mean_sampled_hits,min_sampled_hits,max_sampled_hits,mean_evaluable_hits,mean_called_nodes,mean_identified_hits,mean_sampling_recall,mean_identification_recall
+0,Clustered,4666,93.3,15,268,93.3,100,24.225,0.019995714,0.0051918131
+0,Uniform,4666,100.6,85,118,49.4,48.05,7.85,0.021560223,0.0016823832
+3,Clustered,4666,101.85,67,128,101.85,100,56.35,0.021828118,0.012076725
+3,Uniform,4666,102.15,85,119,49.675,48.05,16.825,0.021892413,0.0036058723
