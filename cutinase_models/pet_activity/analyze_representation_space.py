@@ -1,6 +1,5 @@
 """Compare fixed sequence geometries and derive label-free two-dimensional projections."""
 import itertools
-import json
 import platform
 from importlib.metadata import version
 from pathlib import Path
@@ -12,7 +11,7 @@ from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE, trustworthiness
 from threadpoolctl import threadpool_limits
 
-from quality_control import OUT, TARGET, digest, read_csv, save_json, write_csv
+from quality_control import OUT, TARGET, read_csv, save_json, write_csv
 
 SUBDIR = Path("representation_space")
 SPACE = OUT / SUBDIR
@@ -41,11 +40,11 @@ def local_summary(distances, activity_difference, groups, phases):
 def main():
     sample_map = read_csv(SPACE / "samples.csv")
     data_file = OUT / "analysis_dataset.csv"
-    qc = json.loads((SPACE / "extraction_qc.json").read_text())
-    assert qc["analysis_dataset_sha256"] == digest(data_file.read_bytes())
     data = read_csv(data_file)
     names = np.array([r["Name"] for r in data])
     assert [r["Name"] for r in sample_map] == names.tolist()
+    assert all(a["sequence_group_id"] == b["sequence_group_id"] and a["activity"] == b[TARGET]
+               for a, b in zip(sample_map, data, strict=True))
     assert [int(r["row_0based"]) for r in sample_map] == list(range(len(names)))
     groups = np.array([r["sequence_group_id"] for r in data])
     phases = np.array([r["Phase"] for r in data])

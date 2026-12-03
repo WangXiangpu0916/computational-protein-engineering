@@ -1,6 +1,5 @@
 """Audit the three author tables by name and preserve the published activity labels."""
 import csv
-import hashlib
 import json
 import statistics
 import sys
@@ -11,9 +10,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RAW = ROOT / "raw_data" / "cutinase"
-ENCODER = HERE.parent
+ENCODER = HERE.parent / "extant_mlm"
 OUT = HERE / "results"
 FIGURES = HERE / "figures"
+GROUPS = HERE / "sequence_groups.csv"
 sys.path.insert(0, str(ENCODER))
 from prepare import AA, fasta
 
@@ -41,10 +41,6 @@ def write_csv(name, rows):
 
 def save_json(name, data):
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def duplicates(sequences):
@@ -83,8 +79,10 @@ def main():
     assert changes == ["N206C", "S253C"] and lab[PARENT] == seqs[MUTANT] == lab[MUTANT]
     assert list(map(set, duplicates(seqs))) == [TF]
     assert {frozenset(g) for g in duplicates(lab)} == {frozenset(TF), frozenset((PARENT, MUTANT))}
-    groups = {s: "seq_" + digest(s.encode())[:16] for s in set(seqs.values())}
-    assert len(set(groups.values())) == len(groups)
+    registry = read_csv(GROUPS)
+    groups = {seqs[r["representative_name"]]: r["sequence_group_id"] for r in registry}
+    assert len(groups) == len(registry) == len(set(groups.values()))
+    assert set(groups) == {seq for name, seq in seqs.items() if name != PARENT}
     issues, audit, clean = [], [], []
     errors = []
     for r in rows:
@@ -107,7 +105,6 @@ def main():
                                comparison=" | ".join(sorted(TF)), decision="retain both records in one sequence group"))
         audit.append(dict(Name=name, Phase=r["Phase"], csv_length=len(seq), fasta_length=len(lab[name]),
                           aln_columns=len(aln[name]), aln_ungapped_length=len(ungapped[name]),
-                          csv_sha256=digest(seq.encode()), fasta_sha256=digest(lab[name].encode()),
                           csv_equals_fasta=seq == lab[name], csv_equals_ungapped_aln=seq == ungapped[name],
                           fasta_equals_ungapped_aln=lab[name] == ungapped[name], scaled_target=r[TARGET],
                           scaled_replicate_mean=str(round(scaled_mean, 12)), absolute_difference=float(error),

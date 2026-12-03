@@ -1,0 +1,60 @@
+{
+  "tree_method": "neighbor joining on normalized pairwise global edit distances",
+  "negative_edges_clamped": 0,
+  "reference_tree": "cutinase_asr/results/tree_35.nwk",
+  "training_tip_pairs": 60031,
+  "patristic_spearman_tree35": 0.8116972707350243,
+  "seed": 7281,
+  "n_train": 347,
+  "epochs": 8,
+  "max_batch_size": 8,
+  "steps_per_arm": 352,
+  "temperature": 0.1,
+  "experimental_overlap_ignoring_initial_M": 0,
+  "optimizer": "AdamW, weight decay 0.01, clip norm 1, archived cosine/warmup schedule",
+  "epoch_mean_loss": {
+    "phylo": [
+      1.5326353122590255,
+      1.449536383667322,
+      1.448160521063406,
+      1.3636872421424053,
+      1.2739748240204296,
+      1.2494887409876678,
+      1.1997815758762855,
+      1.1786397587325457
+    ],
+    "phylo_shuffle": [
+      1.9517309627890242,
+      1.9348822663771659,
+      1.9375976434015059,
+      1.9302509851345755,
+      1.9302280598483788,
+      1.9300082056254406,
+      1.9303087483909014,
+      1.930193170690399
+    ]
+  },
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "biopython": "1.85",
+  "validation_geometry": {
+    "tips": 39,
+    "pairs": 741,
+    "embedding_cosine_vs_tree35_spearman": {
+      "random": 0.6324049149272586,
+      "mlm": 0.24786816018196361,
+      "phylo": 0.6780975110667267,
+      "phylo_shuffle": 0.420216429749697
+    }
+  },
+  "phylo_repeat_run": {
+    "max_abs_parameter_difference": 0.013046544045209885,
+    "state_tensors": 30,
+    "max_abs_epoch_loss_difference": 0.04719261923853191,
+    "hand_checked_tree_distances": true,
+    "hand_checked_nearest_positives_with_tie": true
+  }
+}

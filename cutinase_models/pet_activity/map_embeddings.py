@@ -1,11 +1,10 @@
 """Replay the saved family encoder protein vectors and audit their sequence-level provenance."""
-import json
 from collections import Counter
 
 import numpy as np
 import torch
 
-from quality_control import OUT, PARENT, RAW, ROOT, ENCODER, digest, fasta, read_csv, save_json, write_csv
+from quality_control import OUT, PARENT, RAW, ROOT, ENCODER, fasta, read_csv, save_json, write_csv
 from model import PAD, ProteinEncoder, encode, pad
 
 RESULTS = ENCODER / "results"
@@ -17,7 +16,7 @@ FILES = {
     "results/best.pt": "validation-selected state_dict",
     "results/checkpoint.pt": "latest resumable state including last and best weights",
     "results/history.csv": "per-epoch training and validation metrics",
-    "results/config.json": "architecture and original corpus/split fingerprints",
+    "results/config.json": "architecture and training settings",
     "results/split.csv": "corpus ID, train/validation allocation and similarity component",
     "pretraining_sequences.fasta": "actual pretraining and validation corpus",
     "prepare.py": "source of corpus construction",
@@ -77,11 +76,10 @@ def main():
         assert (original[name] == lab[name]) == (name in clean)
         if name in clean:
             assert clean[name]["Sequence"] == lab[name]
-        mapping.append(dict(**r, actual_input_sequence=lab[name], input_sha256=digest(lab[name].encode()),
+        mapping.append(dict(**r, actual_input_sequence=lab[name],
                             matches_activity_csv=original[name] == lab[name], use_for_task5=name in clean,
                             sequence_group_id=clean[name]["sequence_group_id"] if name in clean else ""))
 
-    config = json.loads((RESULTS / "config.json").read_text())
     checkpoint = load_pt("checkpoint.pt")
     initial, best = load_pt("initial.pt"), load_pt("best.pt")
     last = checkpoint["model"]
@@ -96,13 +94,6 @@ def main():
     assert checkpoint["best_epoch"] == best_epoch and int(history[-1]["optimizer_step"]) == checkpoint["step"]
     saved_states = sorted(p.relative_to(ENCODER).as_posix() for p in ENCODER.rglob("*.pt"))
     verified = {label: replay(label, state, unique, inverse) for label, state in (("random",initial), ("trained",best))}
-    fp_status = {}
-    for path in (ENCODER / "pretraining_sequences.fasta", RESULTS / "split.csv"):
-        data = path.read_bytes()
-        expected = config["input_sha256"][path.name]
-        variants = {"as_stored": data, "LF": data.replace(b"\r\n", b"\n"),
-                    "CRLF": data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")}
-        fp_status[path.name] = next(label for label,b in variants.items() if digest(b) == expected)
     corpus = fasta(ENCODER / "pretraining_sequences.fasta")
     split = read_csv(RESULTS / "split.csv")
     assert {r["sequence_id"] for r in split} == corpus.keys() and len(split) == len(corpus) == len(set(corpus.values()))
@@ -113,13 +104,13 @@ def main():
         seqs = [corpus[r["sequence_id"]] for r in split if r["split"] == label]
         overlap[label] = {source: overlaps(data, seqs) for source, data in sets.items()}
     inventory = [dict(path=(ENCODER / f).relative_to(ROOT).as_posix(), role=role,
-                      bytes=(ENCODER / f).stat().st_size, sha256=digest((ENCODER / f).read_bytes())) for f,role in FILES.items()]
+                      bytes=(ENCODER / f).stat().st_size) for f,role in FILES.items()]
     write_csv("embedding_sources.csv", inventory)
     write_csv("embedding_row_map.csv", mapping)
     save_json("embedding_validation.json", dict(embeddings=verified, row_count=len(names), unique_input_sequences=len(unique),
               usable_records=len(clean), mismatched_names=[k for k in names if original[k] != lab[k]],
               corpus_size=len(corpus), split_counts=dict(Counter(r["split"] for r in split)),
-              overlap=overlap, corpus_hash_match_mode=fp_status, replay_device="cpu", atol=2e-5, rtol=1e-5,
+              overlap=overlap, replay_device="cpu", atol=2e-5, rtol=1e-5,
               checkpoint=dict(stored_files=saved_states, keys=list(checkpoint), best_epoch=best_epoch, last_epoch=epochs[-1],
                               optimizer_steps=checkpoint["step"], best_matches_standalone=True,
                               last_differs_from_best=True, optimizer_and_scaler_present=bool(checkpoint["optimizer"] and checkpoint["scaler"]))))

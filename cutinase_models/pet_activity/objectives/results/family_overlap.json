@@ -1,0 +1,20 @@
+{
+  "train": {
+    "family_sequences": 347,
+    "unique_assay_sequences": 194,
+    "exact_overlap_ignoring_initial_M": 0,
+    "maximum_similarity": 0.9961538461538462,
+    "median_nearest_similarity": 0.7615384615384615,
+    "assays_at_least_95pct": 2,
+    "assays_at_least_99pct": 1
+  },
+  "validation": {
+    "family_sequences": 39,
+    "unique_assay_sequences": 194,
+    "exact_overlap_ignoring_initial_M": 0,
+    "maximum_similarity": 0.9115384615384615,
+    "median_nearest_similarity": 0.6730769230769231,
+    "assays_at_least_95pct": 0,
+    "assays_at_least_99pct": 0
+  }
+}

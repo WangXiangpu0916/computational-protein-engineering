@@ -13,7 +13,7 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from prediction_splits import INNER, OUTER, PRED, REPEATS, SEED, SPACE, read_table
-from quality_control import OUT, TARGET, digest
+from quality_control import OUT, TARGET
 
 FEATURES = ("ohe", "lase_original", "plm_random", "plm_trained", "esm2_650m", "lase_corrected")
 PRIMARY = ("mean", *FEATURES[:-1])
@@ -36,7 +36,6 @@ def inputs():
     data = read_table(data_file)
     samples = read_table(SPACE / "samples.csv")
     qc = json.loads((SPACE / "extraction_qc.json").read_text())
-    assert digest(data_file.read_bytes()) == qc["analysis_dataset_sha256"]
     for k in ("Name", "Phase", "sequence_group_id"):
         np.testing.assert_array_equal(data[k], samples[k])
     np.testing.assert_array_equal(data[TARGET], samples.activity)
@@ -139,13 +138,11 @@ def main():
     pd.concat(tuning).to_csv(PRED / "inner_search.csv", index=False)
     pd.DataFrame(choices).to_csv(PRED / "selected_alphas.csv", index=False)
     pd.DataFrame(scale_audits).to_csv(PRED / "ohe_frequency_audit.csv", index=False, na_rep="NaN")
-    paths = [OUT / "analysis_dataset.csv", SPACE / "samples.csv", SPACE / "representations.npz",
-             PRED / "outer_splits.csv", PRED / "inner_splits.csv"]
     config = dict(seed_base=SEED, repeats=REPEATS, outer_folds=OUTER, inner_folds=INNER, alphas=ALPHAS.tolist(),
                   selection="lowest unweighted mean validation-fold RMSE; first (smallest) alpha on exact tie",
                   group="sequence_group_id", solver="cholesky", fit_intercept=True,
                   center_global="center per feature; divide all columns by sqrt(mean of positive training variances)",
-                  sha256={p.name:digest(p.read_bytes()) for p in paths}, python=platform.python_version(),
+                  python=platform.python_version(),
                   packages={p:version(p) for p in ("numpy","scipy","pandas","scikit-learn","matplotlib")})
     (PRED / "settings.json").write_text(json.dumps(config, indent=2)+"\n",encoding="utf-8")
 

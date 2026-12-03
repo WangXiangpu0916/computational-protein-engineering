@@ -1,6 +1,5 @@
 """Test pooling choices with the same frozen encoder and sequence-grouped folds."""
 import argparse
-import hashlib
 import json
 
 import numpy as np
@@ -13,7 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from fit_functional_prediction import ALPHAS, folds, inputs
 from prediction_splits import PRED, SPACE, read_table
-from quality_control import OUT
+from quality_control import GROUPS, OUT, read_csv
 from summarize_functional_prediction import METRICS, describe, scores
 
 DEST = OUT / "pooling_ablation"
@@ -34,7 +33,7 @@ def restrict_folds(samples, selected):
         yield rep,fold,tr,te,cv
 
 
-def representation_matrices(z, features, selected, cohort):
+def representation_matrices(z, features, selected, cohort, shuffle_seeds):
     h, seq = z["states"][selected],z["aligned"][selected]
     yield "ohe",features["ohe"][selected]
     yield "mean",features["plm_trained"][selected]
@@ -55,8 +54,7 @@ def representation_matrices(z, features, selected, cohort):
     shuffled = h.copy()
     for i,letters in enumerate(seq):
         occupied = np.flatnonzero(letters!=b"-")
-        seed = int.from_bytes(hashlib.sha256(letters[occupied].tobytes()).digest()[:8],"little")
-        order = np.random.default_rng(seed).permutation(occupied)
+        order = np.random.default_rng(shuffle_seeds[i]).permutation(occupied)
         shuffled[i,occupied] = h[i,order]
     np.testing.assert_allclose(shuffled.sum(1,dtype=float),h.sum(1,dtype=float),rtol=1e-12,atol=1e-12)
     yield "site_shuffle",shuffled.reshape(len(h),-1)
@@ -81,6 +79,7 @@ def inner_predictions(x, y, train, valid, alphas):
 
 
 def evaluate(samples, z, features, alphas, out):
+    seeds = {r["sequence_group_id"]: int(r["site_shuffle_seed"]) for r in read_csv(GROUPS)}
     predictions, searches, split_sizes = [],[],[]
     for cohort, selected in (("all_records",np.arange(len(samples))),
                              ("verified_mutants",np.flatnonzero(z["verified_parent"]>=0))):
@@ -90,7 +89,8 @@ def evaluate(samples, z, features, alphas, out):
         for r,f,tr,te,inner in cv:
             split_sizes.append(dict(cohort=cohort,repeat=r,outer_fold=f,train=len(tr),test=len(te),
                                     **{f"inner_val_{i}":len(b) for i,(a,b) in enumerate(inner,1)}))
-        for arm,x in representation_matrices(z,features,selected,cohort):
+        shuffle_seeds = [seeds[g] for g in samples.sequence_group_id.iloc[selected]]
+        for arm,x in representation_matrices(z,features,selected,cohort,shuffle_seeds):
             assert np.isfinite(x).all() and x.shape[0]==len(s)
             max_check = 0.
             for r,f,tr,te,inner in cv:

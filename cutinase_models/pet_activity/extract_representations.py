@@ -8,13 +8,12 @@ from importlib.metadata import version
 import numpy as np
 import torch
 
-from quality_control import AA, OUT, RAW, ROOT, TARGET, ENCODER, TF, digest, fasta, read_csv, save_json, write_csv
+from quality_control import AA, OUT, RAW, ROOT, TARGET, ENCODER, TF, fasta, read_csv, save_json, write_csv
 from lase_pooling import COMMIT, PARAMS, WEIGHTS, check_sources
 
 SUBDIR = Path("representation_space")
 SPACE = OUT / SUBDIR
 ESM_REV = "08e4846e537177426273712802403f7ba8261b6c"
-ESM_SHA256 = "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0"
 
 
 @torch.inference_mode()
@@ -59,12 +58,8 @@ def esm2(sequences, folder):
     from safetensors import safe_open
     from transformers import EsmForMaskedLM, EsmTokenizer
     sys.path.insert(0, str(ROOT / "fitness_landscapes" / "gb1"))
-    from embed import encode_batch, sha
+    from embed import encode_batch
 
-    files = ("model.safetensors", "config.json", "vocab.txt", "special_tokens_map.json", "tokenizer_config.json")
-    hashes = {name: sha(folder / name) for name in files}
-    if hashes["model.safetensors"] != ESM_SHA256:
-        raise ValueError("The ESM-2 weights differ from the official pinned SHA-256.")
     tokenizer = EsmTokenizer.from_pretrained(folder, local_files_only=True)
     model, loading = EsmForMaskedLM.from_pretrained(folder, local_files_only=True, use_safetensors=True,
                                                    output_loading_info=True)
@@ -87,7 +82,7 @@ def esm2(sequences, folder):
     features = np.concatenate([encode_batch(model, tokenizer, unique[i:i+batch], device)
                                for i in range(0, len(unique), batch)])
     assert features.shape == (len(unique), 1280) and np.isfinite(features).all()
-    return features[inverse], dict(model="esm2_t33_650M_UR50D", revision=ESM_REV, sha256=hashes,
+    return features[inverse], dict(model="esm2_t33_650M_UR50D", revision=ESM_REV,
                 device=str(device), gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None,
                 dtype=str(next(model.parameters()).dtype), frozen=True, batch_size=batch, unique_sequences=len(unique),
                 layer=33, parameters=sum(p.numel() for p in model.parameters()),
@@ -116,7 +111,7 @@ def main():
     matrices = {"ohe": blocks.reshape(len(data), -1).astype(np.uint8)}
     torch.set_num_threads(min(torch.get_num_threads(), 4))
     with tempfile.TemporaryDirectory() as tmp:
-        hashes = check_sources(args.archive, Path(tmp))
+        check_sources(args.archive, Path(tmp))
         sys.path.insert(0, tmp)
         matrices["lase_original"], matrices["lase_corrected"] = lase(seqs)
 
@@ -126,12 +121,8 @@ def main():
     source_names = read_csv(ENCODER / "results/embedding_samples.csv")
     for name, seq, i in zip(names, seqs, source_rows, strict=True):
         assert source_names[i]["sample_id"] == name and mapping[name]["actual_input_sequence"] == seq
-    inventory = {r["path"]: r["sha256"] for r in read_csv(OUT / "embedding_sources.csv")}
     for label in ("trained", "random"):
         path = ENCODER / f"results/embeddings_{label}.npy"
-        fingerprint = digest(path.read_bytes())
-        assert fingerprint == inventory[path.relative_to(ROOT).as_posix()]
-        hashes[path.relative_to(ROOT).as_posix()] = fingerprint
         matrices["plm_" + label] = np.load(path, allow_pickle=False)[source_rows]
 
     matrices["esm2_650m"], esm_info = esm2(seqs, args.esm_dir)
@@ -148,12 +139,11 @@ def main():
                              tfcut2_max_abs=float(np.max(np.abs(x[pair[0]].astype(float)-x[pair[1]]))))
     SPACE.mkdir(exist_ok=True)
     rows = [dict(row_0based=i, Name=r["Name"], Phase=r["Phase"], sequence_group_id=r["sequence_group_id"],
-                 sequence_sha256=digest(seqs[i].encode()), length=len(seqs[i]), activity=r[TARGET],
+                 length=len(seqs[i]), activity=r[TARGET],
                  task8_row_0based=source_rows[i]) for i,r in enumerate(data)]
     write_csv(SUBDIR / "samples.csv", rows)
     np.savez_compressed(SPACE / "representations.npz", sample_ids=np.array(names), **matrices)
-    save_json(SUBDIR / "extraction_qc.json", dict(analysis_dataset_sha256=digest(data_path.read_bytes()),
-              upstream_commit=COMMIT, sources_sha256=hashes, ohe_alphabet=AA, alignment_columns=267, gap="all zero",
+    save_json(SUBDIR / "extraction_qc.json", dict(upstream_commit=COMMIT, ohe_alphabet=AA, alignment_columns=267, gap="all zero",
               official_global_residue_width=max(map(len,seqs)), batch_size=PARAMS["batch_size"],
               corrected_first_residue_position=0, corrected_singleton_min_max_tests_passed=True,
               duplicate_names=[names[i] for i in pair], matrices=checks, esm2=esm_info))

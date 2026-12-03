@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE.parent / "raw_data" / "cutinase"
+RAW = HERE.parents[1] / "raw_data" / "cutinase"
 OUT = HERE / "results"
 AA = "ACDEFGHIKLMNPQRSTVWY"
 SEED = 42

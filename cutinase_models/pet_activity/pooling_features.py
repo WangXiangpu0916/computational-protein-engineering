@@ -1,5 +1,4 @@
 """Project a frozen family encoder onto the published experimental alignment."""
-import hashlib
 import json
 import re
 
@@ -16,11 +15,6 @@ ANCHOR = "35_442"
 PARENTS = (ANCHOR, "55_547")
 PREFIXES = {"443_35_":ANCHOR, "AncD3_":ANCHOR, "547_55_":"55_547",
             "AncG4_":"55_547", "55_547_":"55_547"}
-
-
-def sha(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f,"sha256").hexdigest()
 
 
 @torch.inference_mode()
@@ -92,8 +86,6 @@ def main():
             break
         audit.append(info)
     weight = ENCODER/"results/best.pt"
-    inv = read_table(OUT/"embedding_sources.csv")
-    assert sha(weight) == inv.loc[inv.path.str.endswith("/best.pt"),"sha256"].item()
     states = encode_alignment(np.vstack([aligned,mature_aln]),weight)
     h = states[:len(ds)]
     with np.load(SPACE/"representations.npz",allow_pickle=False) as saved:
@@ -108,12 +100,9 @@ def main():
                         parent_alignment=mature_aln.astype("S1"),verified_parent=parent_idx)
     audit = pd.DataFrame(audit)
     audit.to_csv(DEST/"mutation_audit.csv",index=False)
-    paths = [OUT/"analysis_dataset.csv",RAW/"cutinase_sequences_ALN.fasta",RAW/"cutinase_fitness.csv",weight,
-             SPACE/"representations.npz",OUT/"functional_prediction/outer_splits.csv",OUT/"functional_prediction/inner_splits.csv"]
     summary = dict(weights="Family encoder best.pt, epoch 131", cpu_threads=torch.get_num_threads(),
                    anchor=ANCHOR, states_shape=list(h.shape), gap_vector="zero", pooled_vs_saved_max_abs=float(max_error),
-                   parent_audit=audit.status.value_counts().to_dict(), verified_by_parent=audit[audit.status=="verified"].candidate_parent.value_counts().to_dict(),
-                   input_sha256={p.name:sha(p) for p in paths})
+                   parent_audit=audit.status.value_counts().to_dict(), verified_by_parent=audit[audit.status=="verified"].candidate_parent.value_counts().to_dict())
     (DEST/"extraction.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
 
 

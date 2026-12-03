@@ -83,16 +83,6 @@
     "max_abs_change_vs_dataset": 0.014217205631084973
   },
   "upstream_commit": "298c67c8ea5153010265893aa9a72f1682f013f5",
-  "sha256": {
-    "src/Utils.py": "21cd63b34d9f62be6aa3568551ab14086490d9bfc519b50be7f1c693a3432eea",
-    "src/DataProc.py": "fb4031617f0f6690a9d945c9ea24a894a520788673c5f7b661f323b2c55eed30",
-    "src/LASEModel.py": "8c8a68dc64dd3436577d66a083db63dc4b2755f7942a08b9dd49e90951f9f3bf",
-    "dimension_reduction_visualisation.ipynb": "ca694c2e71afd64670e233f6ae768594d7ed2097a2131097a54c43637ee86143",
-    "data/cutinase_fitness.csv": "d0437c04b216327c740221482cf3ba61e613c1b050c9d90f24a607ad35ae1e34",
-    "data/cutinase_sequences.fasta": "b98bba8c83b62a499f84a9d1fd45e92ebfad4cf195ca569037cb29d587be1183",
-    "data/cutinase_sequences_ALN.fasta": "cdf0a0b4fb01aaea3fee6f39651943545eefe2638e00b9f6a2a607cecb584472",
-    "models/final_epoch_model.pt": "813b370bc27f3b2e75699d980268f72c7a8cfe44eda958f56fa779646c6b5877"
-  },
   "python": "3.12.14",
   "packages": {
     "torch": "2.9.1+cu128",

@@ -68,10 +68,6 @@
       }
     }
   },
-  "corpus_hash_match_mode": {
-    "pretraining_sequences.fasta": "as_stored",
-    "split.csv": "as_stored"
-  },
   "replay_device": "cpu",
   "atol": 2e-05,
   "rtol": 1e-05,

@@ -15,5 +15,8 @@ How does the effect of a mutation depend on the surrounding sequence, and how we
 
 ## Cutinase sequence models and PET hydrolysis
 
-- **Learning residue preferences within the family.** A cutinase Transformer trained from random initial weights recovered 32.31% of masked residues in held-out sequence-similarity groups. A baseline using amino acid frequencies from the training set recovered 10.94%. [Masked language model training and evaluation](cutinase_models/README.md)
+[Model directories, training scripts and saved results](cutinase_models/README.md)
+
+- **Learning residue preferences within the family.** A cutinase Transformer trained from random initial weights recovered 32.31% of masked residues in held-out sequence-similarity groups. A baseline using amino acid frequencies from the training set recovered 10.94%. [Masked language model training and evaluation](cutinase_models/extant_mlm/README.md)
 - **Predicting activity from sequence.** Across 195 experimental records, positional one-hot encoding gave the lowest mean root mean squared error when all records for a given sequence were held out together. For the trained family encoder, retaining homologous residue positions gave lower error than averaging over the whole protein. The comparison also includes LASE and ESM-2. [Activity prediction and pooling experiments](cutinase_models/pet_activity/README.md)
+- **Comparing training objectives.** Adding masked language modelling to full-encoder activity training reduced positional ridge RMSE from 0.2152 to 0.2088 on identical label budgets. Relative to a permuted-tree control, phylogenetic contrastive learning improved activity ranking while giving almost the same positional RMSE. Positional OHE reached 0.2029. [Training objectives, label budgets and homology-held-out evaluation](cutinase_models/pet_activity/objectives/README.md)

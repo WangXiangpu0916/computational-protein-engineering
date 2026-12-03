@@ -1,34 +1,17 @@
-# Masked language modelling of the cutinase family
+# 角质酶模型
 
-## Research Background
+每个模型目录包含运行入口和 `results/`。其中 `*_oof.csv` 保存十次重复五折的折外预测，`*_sensitivity.csv` 保存标签减半及按同源性分组留出的预测。置换对照存放在对应模型的结果目录中，文件名带有 `shuffle`。
 
-Can cutinase sequences help predict a missing residue beyond what amino acid frequencies alone would suggest? We trained a masked language model from random initial weights and evaluated residue recovery on held-out groups of similar proteins. We then used the same encoder before and after training to compare the representations of experimental constructs and their ability to predict PET hydrolysis activity. [Downstream activity prediction and pooling study](pet_activity/README.md)
+| 模型 | 训练入口 | 权重与实验结果 |
+| --- | --- | --- |
+| Extant-sequence MLM（Extant MLM） | [train.py](extant_mlm/train.py) · [数据准备与复现说明](extant_mlm/README.md) | [extant_mlm/results](extant_mlm/results/) |
+| 等预算 MLM | [run.py](budget_mlm/run.py) | [budget_mlm/results](budget_mlm/results/) |
+| 系统发育对比学习 | [run.py](phylogenetic_contrast/run.py) | [phylogenetic_contrast/results](phylogenetic_contrast/results/) |
+| 全参数活性监督 | [run.py](supervised_full/run.py) | [supervised_full/results](supervised_full/results/) |
+| 全参数活性与 MLM 多任务学习 | [run.py](multitask_full/run.py) | [multitask_full/results](multitask_full/results/) |
+| Extant MLM 活性监督适配 | [run.py](supervised_adapter/run.py) | [supervised_adapter/results](supervised_adapter/results/) |
+| Extant MLM 活性与 MLM 多任务适配 | [run.py](multitask_adapter/run.py) | [multitask_adapter/results](multitask_adapter/results/) |
 
-## Methods
+**单模型运行。** 在对应模型目录执行 `python run.py`。等预算 MLM 和系统发育对比模型由此训练家族编码器。两者在活性数据上的折外评估使用[冻结编码器评估脚本](pet_activity/objectives/frozen.py)，分别传入 `budget_mlm` 或 `phylo phylo_shuffle`，Extant MLM 传入 `mlm`。四种功能模型的 `run.py` 默认运行主交叉验证，`--sensitivity` 运行补充划分，`--final-models` 用全部记录拟合最终权重。两种适配器加载时还需要 [Extant MLM 基座权重](extant_mlm/results/best.pt)。
 
-We removed gaps from 397 extant sequences and excluded two exact full-length matches to the experimental FASTA and nine more that matched apart from an extra initial methionine in the construct. The resulting corpus contained 386 sequences and 111,604 residue positions. We calculated pairwise identity over alignment columns where both sequences had a standard amino acid, linked pairs with ≥80% identity and assigned whole connected components to training or validation. The training set contained 347 sequences in 112 groups and the validation set 39 sequences in 23 groups. Maximum identity across the split was 79.46%. [Source alignment](../raw_data/cutinase/extant_alignment.fasta) · [Training corpus](pretraining_sequences.fasta) · [Corpus statistics](corpus_stats.json) · [Groups and split assignments](results/split.csv)
-
-The bidirectional Transformer had two layers, four attention heads, a hidden width of 256 and 1,722,644 parameters. Each epoch, standard residues were independently selected with 15% probability. Of the selected positions, 80% received a mask, 10% a random residue and 10% retained their original residue, in expectation. We trained with AdamW and CUDA FP16 mixed precision, selecting weights by pooled cross-entropy across three fixed validation masks. We also evaluated the 4,021 targets actually presented as MASK and resampled whole similarity groups to estimate uncertainty. For each sequence, we averaged the final-layer states of its residues to obtain an embedding. [Training configuration](results/config.json) · [Fixed validation masks](results/validation_masks.npz) · [Training residue frequencies](results/train_frequencies.json)
-
-**Reproduction.** Run `python evaluate.py` from this directory to evaluate the archived weights. The analysis uses Python 3.12, NumPy, CUDA-enabled PyTorch 2.9.1 and Matplotlib. To train from scratch, start with an empty `results` directory in a separate working copy and run `python prepare.py`, `python train.py` and `python evaluate.py` in that order. Use `python train.py --resume` to resume training. [Corpus preparation](prepare.py) · [Model definition](model.py) · [Training](train.py) · [Evaluation](evaluate.py)
-
-## Results
-
-| Predictor | Cross-entropy, all targets (nats) | Cross-entropy, MASK only (nats) | Accuracy, MASK only | Perplexity, MASK only |
-| --- | ---: | ---: | ---: | ---: |
-| Uniform distribution | 2.996 | 2.996 | 5.00% | 20.00 |
-| Training residue frequencies | 2.822 | 2.811 | 10.94% | 16.62 |
-| Randomly initialised encoder | 3.187 | 3.195 | 1.69% | 24.41 |
-| Encoder with lowest validation loss | 2.164 | 2.282 | 32.31% | 9.80 |
-
-Validation loss reached its minimum at epoch 131, and early stopping ended training at epoch 146. On positions presented as MASK, the trained model reduced cross-entropy by an average of 0.528 nats relative to the training-frequency baseline. The 95% percentile interval across 5,000 group-level resamples was 0.263–0.871 nats. [Full evaluation](results/validation_comparison.csv) · [Group-level resampling](results/masked_gain.json) · [Training history](results/history.csv) · [Learning curve](results/learning_curve.png)
-
-Among the 18,721 pairs of 194 unique experimental sequences, median cosine distance increased from 0.0056 before training to 0.1136 after training. Pearson correlation between sequence distance and embedding distance fell from 0.884 to 0.528. Both 196 × 256 embedding matrices follow the experimental FASTA record order. Duplicate sequences retain a row for each sample. [Trained embeddings](results/embeddings_trained.npy) · [Random embeddings](results/embeddings_random.npy) · [Embedding geometry](results/embedding_analysis.csv) · [Distance plot](results/embedding_distances.png) · [Sample mapping](results/embedding_samples.csv) · [Initial weights](results/initial.pt) · [Selected weights](results/best.pt) · [Checkpoint for resuming training](results/checkpoint.pt)
-
-## Findings and Limitations
-
-The trained model recovered masked residues more accurately than a predictor using family-wide residue frequencies. Training also changed the relative distances between experimental sequences in embedding space.
-
-### Scope of interpretation
-
-The comparison does not distinguish the contributions of positional conservation, local sequence patterns and long-range interactions. The same validation set served for early stopping and scoring, and the resampling interval reflects variation among those validation groups. Sequence pairs can share a protein, so distance correlations are descriptive. The downstream study evaluates hydrolysis prediction by holding out complete sequences.
+**跨模型比较。** 数据质控、共用划分、训练实现和绘图脚本由各模型共用。要从已保存的预测重建比较图，在 `pet_activity/objectives/` 运行 `python analyze.py`，再在 `pet_activity/` 运行 `python plot_functional_prediction.py`。[训练目标对照报告](pet_activity/objectives/README.md) · [跨模型指标](pet_activity/objectives/results/) · [总体性能图](pet_activity/figures/activity_prediction_performance.svg)

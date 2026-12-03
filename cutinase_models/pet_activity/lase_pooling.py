@@ -4,46 +4,45 @@ import platform
 import sys
 import tempfile
 import zipfile
+from hashlib import sha1
 from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from quality_control import OUT, RAW, ROOT, TARGET, digest, read_csv, save_json
+from quality_control import OUT, RAW, ROOT, TARGET, read_csv, save_json
 
 COMMIT = "298c67c8ea5153010265893aa9a72f1682f013f5"
-SOURCES = {
-    "src/Utils.py": "21cd63b34d9f62be6aa3568551ab14086490d9bfc519b50be7f1c693a3432eea",
-    "src/DataProc.py": "fb4031617f0f6690a9d945c9ea24a894a520788673c5f7b661f323b2c55eed30",
-    "src/LASEModel.py": "8c8a68dc64dd3436577d66a083db63dc4b2755f7942a08b9dd49e90951f9f3bf",
-    "dimension_reduction_visualisation.ipynb": "ca694c2e71afd64670e233f6ae768594d7ed2097a2131097a54c43637ee86143",
+# Upstream Git blob IDs pin the three Python modules that will be executed.
+GIT_BLOBS = {
+    "src/Utils.py": "472ef59ddefe7bd1f423fbbd2016cb5979854d20",
+    "src/DataProc.py": "4110738c79367952cd968dcfad02fcf714c152e0",
+    "src/LASEModel.py": "988930867c6c3077524fdd049faf2fefd8dce42c",
 }
 WEIGHTS = RAW / "final_epoch_model.pt"
 PARAMS = dict(batch_size=32, hidden_dim=64, num_heads=2, dropout_pr=0.1, num_layers=3)
 
 
 def check_sources(archive, directory):
-    fingerprints = dict(SOURCES)
     with zipfile.ZipFile(archive) as z:
         assert z.comment.decode() == COMMIT
         prefix = z.namelist()[0]
-        for member, expected in SOURCES.items():
+        for member, blob in GIT_BLOBS.items():
             data = z.read(prefix + member)
-            assert digest(data) == expected
-            if member.endswith(".py"):
-                (directory / Path(member).name).write_bytes(data)
-            else:
-                cells = ["".join(c["source"]) for c in json.loads(data)["cells"]]
-                assert any(f'df["{TARGET}"]' in c and "seq_ls = df.Sequence.tolist()" in c for c in cells)
-                call = next(c for c in cells if "lase_seqs = get_representations(" in c)
-                assert "".join(call.split()).endswith('(seq_ls,Path("models/final_epoch_model.pt"),32,64,2,0.1,3,)')
+            header = f"blob {len(data)}\0".encode()
+            if sha1(header + data).hexdigest() != blob:
+                raise ValueError(f"Unexpected upstream Python module: {member}")
+            (directory / Path(member).name).write_bytes(data)
+        notebook = json.loads(z.read(prefix + "dimension_reduction_visualisation.ipynb"))
+        cells = ["".join(c["source"]) for c in notebook["cells"]]
+        assert any(f'df["{TARGET}"]' in c and "seq_ls = df.Sequence.tolist()" in c for c in cells)
+        call = next(c for c in cells if "lase_seqs = get_representations(" in c)
+        assert "".join(call.split()).endswith('(seq_ls,Path("models/final_epoch_model.pt"),32,64,2,0.1,3,)')
         for member in ("data/cutinase_fitness.csv", "data/cutinase_sequences.fasta",
                        "data/cutinase_sequences_ALN.fasta", "models/final_epoch_model.pt"):
             original = z.read(prefix + member)
             assert original == (RAW / Path(member).name).read_bytes()
-            fingerprints[member] = digest(original)
-    return fingerprints
 
 
 @torch.inference_mode()
@@ -121,10 +120,10 @@ def main():
     torch.set_num_threads(min(4, torch.get_num_threads()))
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)
-        hashes = check_sources(archive, directory)
+        check_sources(archive, directory)
         sys.path.insert(0, str(directory))
         result = verify([r["Sequence"] for r in data], [r["Name"] for r in data])
-    result.update(upstream_commit=COMMIT, sha256=hashes, python=platform.python_version(),
+    result.update(upstream_commit=COMMIT, python=platform.python_version(),
                   packages={p: version(p) for p in ("torch", "numpy", "transformers", "biopython",
                                                     "pytorch-lightning", "torchmetrics", "scikit-learn", "pandas")})
     save_json("lase_verification.json", result)

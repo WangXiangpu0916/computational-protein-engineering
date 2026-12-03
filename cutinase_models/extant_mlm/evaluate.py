@@ -54,7 +54,7 @@ def masked_gain_by_component(model, batches, freq):
 
 
 def figures(history, best_epoch, baseline, distance, cosines):
-    os.environ.setdefault("MPLCONFIGDIR", str(HERE.parent / ".venv" / "task8-mpl"))
+    os.environ.setdefault("MPLCONFIGDIR", str(HERE.parents[1] / ".venv" / "task8-mpl"))
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

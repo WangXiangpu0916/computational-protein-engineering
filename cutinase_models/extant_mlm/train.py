@@ -1,7 +1,6 @@
 """Train on CUDA. Resume from the last completed epoch with --resume."""
 import argparse
 import csv
-import hashlib
 import json
 import math
 import platform
@@ -96,11 +95,9 @@ def main():
     batch = CONFIG["micro_batch"]
     group_size = batch * CONFIG["accumulation"]
     planned = math.ceil(len(train) / group_size) * CONFIG["max_epochs"]
-    hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in (OUT / "split.csv", HERE / "pretraining_sequences.fasta")}
     config = dict(CONFIG, planned_steps=planned, warmup_steps=math.ceil(.05 * planned),
                   python=platform.python_version(), numpy=np.__version__, torch=str(torch.__version__),
-                  cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(), input_sha256=hashes)
+                  cuda=torch.version.cuda, gpu=torch.cuda.get_device_name())
     final = OUT / "checkpoint.pt"
     if final.exists() and not args.resume:
         raise FileExistsError("checkpoint.pt exists; use --resume or start in a fresh results directory")

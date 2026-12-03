@@ -1,0 +1,24 @@
+{
+  "epochs": 6,
+  "batch": 32,
+  "rank": 8,
+  "lr": 0.001,
+  "seed": 6103,
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "numpy": "2.2.6",
+  "supervised_encoders": 250,
+  "checkpoint": "cutinase_models/extant_mlm/results/best.pt",
+  "alpha_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "model": "supervised_shuffle"
+}

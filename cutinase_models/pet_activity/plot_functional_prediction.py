@@ -7,11 +7,19 @@ import numpy as np
 from fit_functional_prediction import FEATURES, PRIMARY
 from prediction_splits import PRED, read_table
 from summarize_functional_prediction import METRICS
-from quality_control import FIGURES
+from quality_control import FIGURES, HERE
 
 LABEL = dict(mean="Training mean", ohe="OHE", lase_original="LASE", plm_random="Random PLM",
-             plm_trained="Trained PLM", esm2_650m="ESM-2 650M", lase_corrected="LASE corrected")
+             plm_trained="Extant MLM", esm2_650m="ESM-2 650M", lase_corrected="LASE corrected")
 COLORS = dict(zip(LABEL, ("#797c84","#42749a","#a14e2d","#8873a6","#315f58","#b18727","#bd7558"), strict=True))
+NEW_ENCODERS = {
+    "budget_mlm": ("Budget-matched MLM", "#498074"),
+    "phylo": ("Phylogenetic contrast", "#00758b"),
+    "scratch_supervised": ("Supervised (full encoder)", "#94526f"),
+    "scratch_multitask": ("Activity + MLM (full encoder)", "#634b93"),
+    "supervised": ("Supervised (MLM adapter)", "#94526f"),
+    "multitask": ("Activity + MLM (MLM adapter)", "#634b93"),
+}
 AXES = dict(zip(METRICS, ("Pearson r","Spearman ρ","RMSE","MAE","R²"), strict=True))
 PHASES = {"I - Extants, Designs, ICCG":"Extants / designs / ICCG", "II - ASR":"ASR",
           "V - Alternate Reconstructions":"Alternate reconstructions", "IX - Recombinations":"Recombinations",
@@ -32,10 +40,11 @@ def dots(ax, row, values, color):
     ax.scatter(med,row,s=22,marker="D",facecolor="white",edgecolor=color,linewidths=1.2,zorder=3)
 
 
-def metric_panels(title, categories, arrays, colors, name, paired=False):
-    fig, axes = plt.subplots(1,5,figsize=(13.8,4.05),sharey=True)
-    fig.subplots_adjust(left=.155,right=.985,top=.78,bottom=.20,wspace=.27)
-    fig.suptitle(title,x=.04,y=.95,ha="left",fontsize=16,weight="bold")
+def metric_panels(title, categories, arrays, colors, name, paired=False, note=""):
+    height = 4.05 + .38 * max(0, len(categories) - 6)
+    fig, axes = plt.subplots(1,5,figsize=(13.8,height),sharey=True)
+    fig.subplots_adjust(left=.155,right=.985,top=1-.89/height,bottom=.81/height,wspace=.27)
+    fig.suptitle(title,x=.04,y=1-.20/height,ha="left",fontsize=16,weight="bold")
     for ax,metric in zip(axes, METRICS, strict=True):
         for i,row in enumerate(arrays):
             dots(ax,i,row[metric].to_numpy(),colors[i])
@@ -47,8 +56,33 @@ def metric_panels(title, categories, arrays, colors, name, paired=False):
         ax.set_ylim(len(categories)-.45,-.5)
         ax.locator_params(axis="x",nbins=4)
     axes[0].set_yticks(range(len(categories)),labels=categories)
-    fig.text(.155,.064,"Each dot is one repeat. Diamonds show medians and bars span the interquartile range.",fontsize=9)
+    caption = "Each dot is one repeat. Diamonds show medians and bars span the interquartile range."
+    fig.text(.155,.26/height,caption + ("\n" + note if note else ""),fontsize=9)
     save(fig,name)
+
+
+def performance():
+    legacy = read_table(PRED / "metrics_by_repeat.csv")
+    legacy = legacy[legacy.scaling.isin(["baseline", "standard"])]
+    added = read_table(HERE / "objectives/results/metrics_by_repeat.csv")
+    added = added[(added.stratum == "all") & (added.pooling == "mean")]
+    labels, arrays, colors = [], [], []
+    for key in (*PRIMARY, *NEW_ENCODERS):
+        if key in NEW_ENCODERS:
+            table = added
+            label, color = NEW_ENCODERS[key]
+        else:
+            table = legacy
+            label, color = LABEL[key], COLORS[key]
+        rows = table[table.model == key].sort_values("repeat")
+        np.testing.assert_array_equal(rows.repeat, np.arange(1, 11))
+        assert rows.n.eq(195).all() and np.isfinite(rows[list(METRICS)]).all().all()
+        labels.append(label)
+        arrays.append(rows)
+        colors.append(color)
+    metric_panels("Functional prediction across repeated group splits", labels, arrays, colors,
+                  "activity_prediction_performance",
+                  note="Extant MLM = Extant-sequence MLM. New encoders use whole-protein mean pooling and ridge regression. OHE uses aligned residue positions.")
 
 
 def scatter():
@@ -121,10 +155,7 @@ def main():
     plt.rcParams.update({"font.size":9,"axes.spines.top":False,"axes.spines.right":False,
                          "axes.edgecolor":"#92999c","xtick.color":"#46525a","ytick.color":"#46525a",
                          "svg.fonttype":"none","svg.hashsalt":"pet-functional"})
-    m = read_table(PRED / "metrics_by_repeat.csv")
-    m = m[m.scaling.isin(["baseline","standard"])]
-    metric_panels("Functional prediction across repeated group splits",[LABEL[k] for k in PRIMARY],
-                  [m[m.model == k].sort_values("repeat") for k in PRIMARY],[COLORS[k] for k in PRIMARY],"activity_prediction_performance")
+    performance()
     p = read_table(PRED / "paired_by_repeat.csv")
     pairs = (("lase_original","ohe"),("plm_trained","plm_random"),("plm_trained","lase_original"),("lase_original","esm2_650m"))
     p = p[(p.family == "between_models") & (p.left_scaling == "standard") & (p.right_scaling == "standard")]

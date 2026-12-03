@@ -1,0 +1,42 @@
+{
+  "tree_method": "neighbor joining on normalized pairwise global edit distances",
+  "negative_edges_clamped": 0,
+  "reference_tree": "cutinase_asr/results/tree_35.nwk",
+  "training_tip_pairs": 60031,
+  "patristic_spearman_tree35": 0.8116972707350243,
+  "seed": 7281,
+  "n_train": 347,
+  "epochs": 8,
+  "max_batch_size": 8,
+  "steps_per_arm": 352,
+  "temperature": 0.1,
+  "experimental_overlap_ignoring_initial_M": 0,
+  "optimizer": "AdamW, weight decay 0.01, clip norm 1, archived cosine/warmup schedule",
+  "epoch_mean_loss": {
+    "budget_mlm": [
+      2.8419028553351784,
+      2.609798262069672,
+      2.388874659853209,
+      2.262252104922743,
+      2.192925976793319,
+      2.1671471647188394,
+      2.1474606593608097,
+      2.1197802019559333
+    ]
+  },
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "biopython": "1.85",
+  "validation_geometry": {
+    "tips": 39,
+    "pairs": 741,
+    "embedding_cosine_vs_tree35_spearman": {
+      "random": 0.6324049149272586,
+      "mlm": 0.24786816018196361,
+      "budget_mlm": 0.45607678239257193
+    }
+  }
+}
