@@ -1,0 +1,107 @@
+{
+  "device": "cpu",
+  "mode": "eval + inference_mode",
+  "notebook_parameters": {
+    "batch_size": 32,
+    "hidden_dim": 64,
+    "num_heads": 2,
+    "dropout_pr": 0.1,
+    "num_layers": 3
+  },
+  "strict_load": true,
+  "state_tensors": 39,
+  "parameters": 153177,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "dtype": "torch.float32",
+  "equal_loaded_tensors": 39,
+  "first_batch_shapes": {
+    "tokens": [
+      32,
+      263
+    ],
+    "probabilities": [
+      32,
+      263,
+      25
+    ],
+    "hidden": [
+      32,
+      263,
+      64
+    ]
+  },
+  "pooled_shape": [
+    195,
+    64
+  ],
+  "all_finite": true,
+  "vocabulary": {
+    "[PAD]": 0,
+    "[UNK]": 1,
+    "[CLS]": 2,
+    "[SEP]": 3,
+    "[MASK]": 4,
+    "A": 5,
+    "C": 6,
+    "D": 7,
+    "E": 8,
+    "F": 9,
+    "G": 10,
+    "H": 11,
+    "I": 12,
+    "K": 13,
+    "L": 14,
+    "M": 15,
+    "N": 16,
+    "P": 17,
+    "Q": 18,
+    "R": 19,
+    "S": 20,
+    "T": 21,
+    "V": 22,
+    "W": 23,
+    "Y": 24
+  },
+  "special_ids": {
+    "[PAD]": 0,
+    "[UNK]": 1,
+    "[CLS]": 2,
+    "[SEP]": 3,
+    "[MASK]": 4
+  },
+  "padded_positions": 319,
+  "rows_with_unmasked_SEP": 192,
+  "rows_without_SEP": 3,
+  "rows_with_CLS_UNK_or_MASK": 0,
+  "mask_is_exactly_PAD": true,
+  "manual_vs_official_pool_max_abs": 1.4505313554735721e-06,
+  "masked_PAD_perturbation_max_abs_at_nonpad": 0.0,
+  "singleton_probe": {
+    "Name": "4eb0_RS_H_top10",
+    "length": 259,
+    "max_abs_change_vs_dataset": 0.014217205631084973
+  },
+  "upstream_commit": "298c67c8ea5153010265893aa9a72f1682f013f5",
+  "sha256": {
+    "src/Utils.py": "21cd63b34d9f62be6aa3568551ab14086490d9bfc519b50be7f1c693a3432eea",
+    "src/DataProc.py": "fb4031617f0f6690a9d945c9ea24a894a520788673c5f7b661f323b2c55eed30",
+    "src/LASEModel.py": "8c8a68dc64dd3436577d66a083db63dc4b2755f7942a08b9dd49e90951f9f3bf",
+    "dimension_reduction_visualisation.ipynb": "ca694c2e71afd64670e233f6ae768594d7ed2097a2131097a54c43637ee86143",
+    "data/cutinase_fitness.csv": "d0437c04b216327c740221482cf3ba61e613c1b050c9d90f24a607ad35ae1e34",
+    "data/cutinase_sequences.fasta": "b98bba8c83b62a499f84a9d1fd45e92ebfad4cf195ca569037cb29d587be1183",
+    "data/cutinase_sequences_ALN.fasta": "cdf0a0b4fb01aaea3fee6f39651943545eefe2638e00b9f6a2a607cecb584472",
+    "models/final_epoch_model.pt": "813b370bc27f3b2e75699d980268f72c7a8cfe44eda958f56fa779646c6b5877"
+  },
+  "python": "3.12.14",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "numpy": "2.2.6",
+    "transformers": "4.57.3",
+    "biopython": "1.85",
+    "pytorch-lightning": "2.5.5",
+    "torchmetrics": "1.8.2",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3"
+  }
+}

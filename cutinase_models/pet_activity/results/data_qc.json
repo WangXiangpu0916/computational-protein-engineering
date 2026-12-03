@@ -1,0 +1,168 @@
+{
+  "target_column": "Scaled Average Absorbance  (control subtracted)",
+  "tolerance_absolute": "1E-8",
+  "maximum_absolute_scaled_mean_error": 6.666666666666666e-10,
+  "scaled_means_within_tolerance": 196,
+  "missing_by_csv_field": {
+    "Sequence": 0,
+    "Name": 0,
+    "Phase": 0,
+    "Rep 1 A260 nm (a.u.) (control subtracted)": 0,
+    "Rep 2 A260 nm (a.u.) (control subtracted)": 0,
+    "Rep 3 A260 nm (a.u.) (control subtracted)": 0,
+    "Average Absorbance (control subtracted)": 0,
+    "SD of Mean (control subtracted)": 0,
+    "SE (control subtracted)": 0,
+    "Scaled Rep 1 A260 nm (a.u.) (control subtracted)": 0,
+    "Scaled Rep 2 A260 nm (a.u.) (control subtracted)": 0,
+    "Scaled Rep 3 A260 nm (a.u.) (control subtracted)": 0,
+    "Scaled Average Absorbance  (control subtracted)": 0,
+    "Scaled SD of Mean  (control subtracted)": 0,
+    "Scaled SE  (control subtracted)": 0,
+    "Bradford Absorbance": 0
+  },
+  "csv": {
+    "records": 196,
+    "distinct_sequences": 195,
+    "min_length": 259,
+    "median_length": 260.0,
+    "max_length": 263,
+    "length_counts": {
+      "259": 4,
+      "260": 128,
+      "261": 52,
+      "262": 9,
+      "263": 3
+    },
+    "duplicate_groups": [
+      [
+        "Tfcut2_E9LVH9",
+        "Tfcut2_Q47RJ7"
+      ]
+    ],
+    "symbols": "ACDEFGHIKLMNPQRSTVWY"
+  },
+  "fasta": {
+    "records": 196,
+    "distinct_sequences": 194,
+    "min_length": 259,
+    "median_length": 260.0,
+    "max_length": 263,
+    "length_counts": {
+      "259": 4,
+      "260": 129,
+      "261": 51,
+      "262": 9,
+      "263": 3
+    },
+    "duplicate_groups": [
+      [
+        "55_547",
+        "55_547_N205C/S252C"
+      ],
+      [
+        "Tfcut2_E9LVH9",
+        "Tfcut2_Q47RJ7"
+      ]
+    ],
+    "symbols": "ACDEFGHIKLMNPQRSTVWY"
+  },
+  "aligned_fasta": {
+    "records": 196,
+    "distinct_sequences": 194,
+    "min_length": 267,
+    "median_length": 267.0,
+    "max_length": 267,
+    "length_counts": {
+      "267": 196
+    },
+    "duplicate_groups": [
+      [
+        "55_547",
+        "55_547_N205C/S252C"
+      ],
+      [
+        "Tfcut2_E9LVH9",
+        "Tfcut2_Q47RJ7"
+      ]
+    ],
+    "symbols": "-ACDEFGHIKLMNPQRSTVWY"
+  },
+  "ungapped_alignment": {
+    "records": 196,
+    "distinct_sequences": 194,
+    "min_length": 259,
+    "median_length": 260.0,
+    "max_length": 263,
+    "length_counts": {
+      "259": 4,
+      "260": 129,
+      "261": 51,
+      "262": 9,
+      "263": 3
+    },
+    "duplicate_groups": [
+      [
+        "55_547",
+        "55_547_N205C/S252C"
+      ],
+      [
+        "Tfcut2_E9LVH9",
+        "Tfcut2_Q47RJ7"
+      ]
+    ],
+    "symbols": "ACDEFGHIKLMNPQRSTVWY"
+  },
+  "cleaned": {
+    "records": 195,
+    "distinct_sequences": 194,
+    "min_length": 259,
+    "median_length": 260,
+    "max_length": 263,
+    "length_counts": {
+      "259": 4,
+      "260": 128,
+      "261": 51,
+      "262": 9,
+      "263": 3
+    },
+    "duplicate_groups": [
+      [
+        "Tfcut2_E9LVH9",
+        "Tfcut2_Q47RJ7"
+      ]
+    ],
+    "symbols": "ACDEFGHIKLMNPQRSTVWY"
+  },
+  "original_phases": {
+    "II - ASR": 48,
+    "V - Alternate Reconstructions": 83,
+    "I - Extants, Designs, ICCG": 24,
+    "IX - Recombinations": 40,
+    "N205C/S252C": 1
+  },
+  "cleaned_phases": {
+    "II - ASR": 47,
+    "V - Alternate Reconstructions": 83,
+    "I - Extants, Designs, ICCG": 24,
+    "IX - Recombinations": 40,
+    "N205C/S252C": 1
+  },
+  "unique_names": 196,
+  "matched_csv_and_fasta": 195,
+  "negative_targets_original": 13,
+  "negative_targets_clean": 13,
+  "cleaned_target_range": [
+    -0.002915926,
+    1.418391477
+  ],
+  "issue_counts": {
+    "unscaled_mean_disagrees": 9,
+    "FASTA_alias": 2,
+    "identical_sequence_distinct_activity": 2
+  },
+  "parent_substitutions": [
+    "N206C",
+    "S253C"
+  ]
+}

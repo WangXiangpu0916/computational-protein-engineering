@@ -1,0 +1,30 @@
+{
+  "weights": "Family encoder best.pt, epoch 131",
+  "cpu_threads": 2,
+  "anchor": "35_442",
+  "states_shape": [
+    195,
+    267,
+    256
+  ],
+  "gap_vector": "zero",
+  "pooled_vs_saved_max_abs": 1.3976261532544498e-06,
+  "parent_audit": {
+    "verified": 105,
+    "no_explicit_mutation_annotation": 85,
+    "annotation_disagrees": 5
+  },
+  "verified_by_parent": {
+    "55_547": 65,
+    "35_442": 40
+  },
+  "input_sha256": {
+    "analysis_dataset.csv": "e8c00ca912c03275ab96f5736f316d8655857a5f734213d8761169a57e6ad5ac",
+    "cutinase_sequences_ALN.fasta": "cdf0a0b4fb01aaea3fee6f39651943545eefe2638e00b9f6a2a607cecb584472",
+    "cutinase_fitness.csv": "d0437c04b216327c740221482cf3ba61e613c1b050c9d90f24a607ad35ae1e34",
+    "best.pt": "c19fe68d192898129056ffdec89c9a6edc56dd6206720f6a6a9f09c1f2299d14",
+    "representations.npz": "75d91ae1b830e9504e7ab01472e73861b58f95644ef93fb61185ecfbc567c7ed",
+    "outer_splits.csv": "0c8f24e38bc3308d4ce9d503e4d028f8f968fa025b3cd56862238ba98d24b215",
+    "inner_splits.csv": "c43b0ffd6309bd32adf22b49c1fcfa316e8e1cae0a6dd7594e7fc58d1b1d96e4"
+  }
+}

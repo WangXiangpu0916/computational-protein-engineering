@@ -1,0 +1,102 @@
+{
+  "embeddings": {
+    "random": {
+      "shape": [
+        196,
+        256
+      ],
+      "dtype": "float32",
+      "all_finite": true,
+      "distinct_vectors": 194,
+      "max_abs_cpu_replay": 1.4901161193847656e-06
+    },
+    "trained": {
+      "shape": [
+        196,
+        256
+      ],
+      "dtype": "float32",
+      "all_finite": true,
+      "distinct_vectors": 194,
+      "max_abs_cpu_replay": 9.5367431640625e-07
+    }
+  },
+  "row_count": 196,
+  "unique_input_sequences": 194,
+  "usable_records": 195,
+  "mismatched_names": [
+    "55_547"
+  ],
+  "corpus_size": 386,
+  "split_counts": {
+    "train": 347,
+    "validation": 39
+  },
+  "overlap": {
+    "train": {
+      "published_fasta": {
+        "experimental_records": 196,
+        "exact_match_names": [],
+        "ignoring_one_initial_M_names": []
+      },
+      "published_csv": {
+        "experimental_records": 196,
+        "exact_match_names": [],
+        "ignoring_one_initial_M_names": []
+      },
+      "clean": {
+        "experimental_records": 195,
+        "exact_match_names": [],
+        "ignoring_one_initial_M_names": []
+      }
+    },
+    "validation": {
+      "published_fasta": {
+        "experimental_records": 196,
+        "exact_match_names": [],
+        "ignoring_one_initial_M_names": []
+      },
+      "published_csv": {
+        "experimental_records": 196,
+        "exact_match_names": [],
+        "ignoring_one_initial_M_names": []
+      },
+      "clean": {
+        "experimental_records": 195,
+        "exact_match_names": [],
+        "ignoring_one_initial_M_names": []
+      }
+    }
+  },
+  "corpus_hash_match_mode": {
+    "pretraining_sequences.fasta": "as_stored",
+    "split.csv": "as_stored"
+  },
+  "replay_device": "cpu",
+  "atol": 2e-05,
+  "rtol": 1e-05,
+  "checkpoint": {
+    "stored_files": [
+      "results/best.pt",
+      "results/checkpoint.pt",
+      "results/initial.pt"
+    ],
+    "keys": [
+      "config",
+      "history",
+      "model",
+      "optimizer",
+      "scaler",
+      "step",
+      "best_epoch",
+      "best_loss",
+      "best_model"
+    ],
+    "best_epoch": 131,
+    "last_epoch": 146,
+    "optimizer_steps": 3212,
+    "best_matches_standalone": true,
+    "last_differs_from_best": true,
+    "optimizer_and_scaler_present": true
+  }
+}

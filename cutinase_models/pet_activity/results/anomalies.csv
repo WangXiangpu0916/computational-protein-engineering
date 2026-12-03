@@ -1,0 +1,14 @@
+Name,issue,observed,comparison,decision
+443_35_E13D,unscaled_mean_disagrees,0.866166667,0.478666666667,retain published scaled target
+443_35_E27Q,unscaled_mean_disagrees,0.6315,0.293000000000,retain published scaled target
+55_547,FASTA_alias,same FASTA sequence for both names,CSV parent M + N206/S253; FASTA C205/C252 without leading M,exclude conflicted parent
+AncD3_E27Q/E13D/S195A,unscaled_mean_disagrees,0.874,0.875666666667,retain published scaled target
+AncD3_E27Q/E13D/S195A/A35V,unscaled_mean_disagrees,1.248,1.036000000000,retain published scaled target
+AncD3_E27Q/F93L,unscaled_mean_disagrees,0.978166667,1.136666666667,retain published scaled target
+AncD3_E27Q/F93L/H246S,unscaled_mean_disagrees,0.804333333,0.962666666667,retain published scaled target
+AncD3_E27Q/S195A,unscaled_mean_disagrees,1.141333333,1.569666666667,retain published scaled target
+Tfcut2_E9LVH9,identical_sequence_distinct_activity,0.086792056,Tfcut2_E9LVH9 | Tfcut2_Q47RJ7,retain both records in one sequence group
+Tfcut2_Q47RJ7,unscaled_mean_disagrees,0.125,0.146000000000,retain published scaled target
+Tfcut2_Q47RJ7,identical_sequence_distinct_activity,0.136279885,Tfcut2_E9LVH9 | Tfcut2_Q47RJ7,retain both records in one sequence group
+55_547_N205C/S252C,unscaled_mean_disagrees,0.9005,1.421666666667,retain published scaled target
+55_547_N205C/S252C,FASTA_alias,same FASTA sequence for both names,CSV parent M + N206/S253; FASTA C205/C252 without leading M,retain matched mutant

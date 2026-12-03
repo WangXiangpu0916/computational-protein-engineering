@@ -1,0 +1,37 @@
+{
+  "main_representations": [
+    "ohe",
+    "lase_original",
+    "plm_trained",
+    "plm_random",
+    "esm2_650m"
+  ],
+  "auxiliary": "lase_corrected",
+  "pca": "center columns, full SVD, no scaling",
+  "tsne": {
+    "n_components": 2,
+    "perplexity": 30,
+    "random_state": 0,
+    "init": "random",
+    "learning_rate": 200,
+    "max_iter": 1000,
+    "early_exaggeration": 12,
+    "method": "barnes_hut",
+    "angle": 0.5,
+    "metric": "euclidean",
+    "n_jobs": 1
+  },
+  "trustworthiness_neighbors": 5,
+  "distances": "Euclidean, float64, complete unscaled features",
+  "independent_pair_p_values": false,
+  "different_sequence_mean_abs_activity": 0.2972118008121497,
+  "different_sequence_same_phase_fraction": 0.29285185576821404,
+  "neighborhood": "other sequence groups, equal fractional weights at fifth-neighbor ties",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.11.2"
+  }
+}

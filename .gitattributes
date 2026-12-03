@@ -1,0 +1,14 @@
+# Preserve published inputs and files referenced by saved byte-level fingerprints.
+*.svg -text
+raw_data/nk/** -text
+raw_data/cutinase/** -text
+raw_data/8ETY.pdb -text
+raw_data/avGFP/** -text
+raw_data/esm2_8M/** -text
+raw_data/GB1/** -text
+cutinase_models/*.py -text
+cutinase_models/pretraining_sequences.fasta -text
+cutinase_models/results/*.csv -text
+cutinase_models/results/config.json -text
+cutinase_models/pet_activity/results/**/*.csv -text
+fitness_landscapes/gb1/embed.py -text

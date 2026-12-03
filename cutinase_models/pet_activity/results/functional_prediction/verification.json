@@ -1,0 +1,12 @@
+{
+  "method": "independent centered Gram matrix eigensolve",
+  "inner_validation_rmse_values": 21600,
+  "outer_ridge_models": 600,
+  "inner_group_disjoint_checks": 200,
+  "baseline_records": 1950,
+  "oof_records": 25350,
+  "all_selected_alphas_match": true,
+  "max_abs_inner_rmse_error": 9.90551054513844e-08,
+  "max_abs_outer_prediction_error": 3.3179570202435116e-12,
+  "absolute_tolerance": 1e-07
+}
