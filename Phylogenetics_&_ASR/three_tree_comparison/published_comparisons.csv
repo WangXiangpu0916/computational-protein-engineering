@@ -1,0 +1,4 @@
+ancestor,inferred_aa,published_aa,matches,substitutions,reconstructed_only,published_only,alignment_cols,identity_full,identity_paired
+10_543,260,261,256,2,2,3,263,0.973384,0.992248
+35_442,260,261,251,7,2,3,263,0.954373,0.972868
+55_547,260,261,254,4,2,3,263,0.965779,0.984496

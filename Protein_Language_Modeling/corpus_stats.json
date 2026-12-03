@@ -1,0 +1,117 @@
+{
+  "extant_records": 397,
+  "extant_duplicate_copies_beyond_first": 0,
+  "experimental_records": 196,
+  "experimental_unique_sequences": 194,
+  "extant_records_exactly_matching_experiment": 2,
+  "clean_records": 386,
+  "clean_length_aa": {
+    "min": 220,
+    "max": 487,
+    "mean": 289.1295336787565,
+    "median": 262.0
+  },
+  "clean_residue_tokens": 111604,
+  "clean_standard_residues": 111593,
+  "clean_nonstandard_counts": {
+    "X": 11
+  },
+  "clean_composition": {
+    "A": {
+      "count": 11671,
+      "fraction": 0.10457510483495215
+    },
+    "C": {
+      "count": 1252,
+      "fraction": 0.0112182359055231
+    },
+    "D": {
+      "count": 5844,
+      "fraction": 0.05236371456220207
+    },
+    "E": {
+      "count": 3183,
+      "fraction": 0.028520483136805132
+    },
+    "F": {
+      "count": 3873,
+      "fraction": 0.034703057238091826
+    },
+    "G": {
+      "count": 10946,
+      "fraction": 0.09807892190244077
+    },
+    "H": {
+      "count": 1769,
+      "fraction": 0.015850686355327766
+    },
+    "I": {
+      "count": 4667,
+      "fraction": 0.041817497580731874
+    },
+    "K": {
+      "count": 2138,
+      "fraction": 0.01915701946166804
+    },
+    "L": {
+      "count": 7628,
+      "fraction": 0.06834880470234042
+    },
+    "M": {
+      "count": 1585,
+      "fraction": 0.014201999928317981
+    },
+    "N": {
+      "count": 4353,
+      "fraction": 0.03900397835203039
+    },
+    "P": {
+      "count": 8296,
+      "fraction": 0.07433425325257159
+    },
+    "Q": {
+      "count": 3769,
+      "fraction": 0.03377119099673847
+    },
+    "R": {
+      "count": 5954,
+      "fraction": 0.05334934231747966
+    },
+    "S": {
+      "count": 11276,
+      "fraction": 0.10103580516827354
+    },
+    "T": {
+      "count": 10444,
+      "fraction": 0.09358087523744668
+    },
+    "V": {
+      "count": 6845,
+      "fraction": 0.06133292713522813
+    },
+    "W": {
+      "count": 1976,
+      "fraction": 0.017705458585713773
+    },
+    "X": {
+      "count": 11,
+      "fraction": 9.856277552775886e-05
+    },
+    "Y": {
+      "count": 4124,
+      "fraction": 0.036952080570588866
+    }
+  },
+  "extant_records_matching_experiment_with_extra_initial_M": 9,
+  "excluded_extant_ids_for_extra_experimental_initial_M": [
+    "tr_E0Z5H1_E0Z5H1_THEFU",
+    "tr_A0A1G8QY37_A0A1G8QY37_9PSEU",
+    "tr_A0A0N0TYH4_A0A0N0TYH4_9ACTN",
+    "tr_A0A2T0T7X1_A0A2T0T7X1_9PSEU",
+    "tr_A0A0N0A0T6_A0A0N0A0T6_9NOCA",
+    "tr_A0A2H5Z9R5_A0A2H5Z9R5_9BACT",
+    "tr_A0A147KJY8_A0A147KJY8_9ACTN",
+    "tr_D4Q9N1_D4Q9N1_9ACTN",
+    "sp_G9BY57_PETH_UNKP"
+  ]
+}

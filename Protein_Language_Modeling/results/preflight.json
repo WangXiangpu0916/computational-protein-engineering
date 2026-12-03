@@ -1,0 +1,7 @@
+{
+  "smoke_loss": 3.2303762435913086,
+  "gradient_norm": 10.731328010559082,
+  "padding_invariance": "passed",
+  "max_length_microbatch_tested": 496,
+  "smoke_precision": "FP16"
+}

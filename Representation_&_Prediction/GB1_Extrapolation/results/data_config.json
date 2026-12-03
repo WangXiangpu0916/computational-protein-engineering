@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "cap_per_extrapolation_layer": 2000,
+  "smoke": false,
+  "train_fraction_per_near_layer": 0.8,
+  "sites_one_based": [
+    39,
+    40,
+    41,
+    54
+  ],
+  "reference_sequence": "MQYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTE",
+  "source_csv_sha256": "8c0b9311cb6e0bedad65a180e13b390609067364dc57086ad863b8aef43293ec"
+}

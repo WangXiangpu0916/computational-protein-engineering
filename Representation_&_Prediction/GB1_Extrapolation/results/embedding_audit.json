@@ -1,0 +1,86 @@
+{
+  "onehot": {
+    "signature": {
+      "ordered_sequence_sha256": "68f0a97954c75142d0201ed7a729c74122f2ae2e4b37c4357f148c0468d9139c",
+      "script_sha256": "60b685c55cd09ddf3d8dababd37aa811f76a58e8f8c9e03f7b76cfcbf07b8219",
+      "numpy": "2.2.6",
+      "kind": "onehot"
+    },
+    "count": 6168,
+    "device": "cpu",
+    "seconds": 0.07113540009595454,
+    "alphabet": "ACDEFGHIKLMNPQRSTVWY",
+    "shape": [
+      6168,
+      1120
+    ],
+    "dtype": "uint8"
+  },
+  "random": {
+    "signature": {
+      "ordered_sequence_sha256": "68f0a97954c75142d0201ed7a729c74122f2ae2e4b37c4357f148c0468d9139c",
+      "script_sha256": "60b685c55cd09ddf3d8dababd37aa811f76a58e8f8c9e03f7b76cfcbf07b8219",
+      "numpy": "2.2.6",
+      "seed": 42,
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.3",
+      "cuda": "12.8",
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "batch_size": 32,
+      "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+      "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+      "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+      "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "kind": "random"
+    },
+    "count": 6168,
+    "device": "cuda",
+    "seconds": 6.665717099327594,
+    "init": "EsmForMaskedLM(config), seeded constructor",
+    "token_embedding_sha256": "d3e7a0b8c6a072ba1e62736363b8dca3205f50945a136e820759cf868381b070",
+    "model_parameters": 7512474,
+    "init_seconds": 0.5399048000108451,
+    "pooling": "last hidden state, residue mean",
+    "peak_cuda_allocated_MiB": 83.75146484375,
+    "min_batch_setting": 32,
+    "shape": [
+      6168,
+      320
+    ],
+    "dtype": "float32"
+  },
+  "pretrained": {
+    "signature": {
+      "ordered_sequence_sha256": "68f0a97954c75142d0201ed7a729c74122f2ae2e4b37c4357f148c0468d9139c",
+      "script_sha256": "60b685c55cd09ddf3d8dababd37aa811f76a58e8f8c9e03f7b76cfcbf07b8219",
+      "numpy": "2.2.6",
+      "seed": 42,
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.3",
+      "cuda": "12.8",
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "batch_size": 32,
+      "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+      "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+      "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+      "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+      "kind": "pretrained"
+    },
+    "count": 6168,
+    "device": "cuda",
+    "seconds": 6.5367646003142,
+    "init": "EsmForMaskedLM.from_pretrained, local checkpoint",
+    "token_embedding_sha256": "7ea1245a2e2a99b85bb4437ef244430fe1140a15411784c32687aeb1a8991f69",
+    "model_parameters": 7512474,
+    "init_seconds": 0.07132420013658702,
+    "pooling": "last hidden state, residue mean",
+    "peak_cuda_allocated_MiB": 83.20458984375,
+    "min_batch_setting": 32,
+    "shape": [
+      6168,
+      320
+    ],
+    "dtype": "float32"
+  }
+}

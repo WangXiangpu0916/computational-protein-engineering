@@ -1,0 +1,4 @@
+ancestor_a,ancestor_b,overlap_cols,union_cols,matches,aa_hamming,single_gap_cols,gap_inclusive_hamming,identity_paired,identity_union,changed_min_pp_below_0_8,same_min_pp_below_0_8,js_mean_paired,js_mean_same,js_mean_substitutions,substitution_msa_cols,single_gap_msa_cols
+10_543,35_442,260,260,253,7,0,7,0.973077,0.973077,6,43,0.014217,0.009698,0.177566,262 270 333 350 391 489 516,
+10_543,55_547,260,260,253,7,0,7,0.973077,0.973077,7,39,0.011206,0.006277,0.189336,247 270 333 350 391 450 490,
+35_442,55_547,260,260,254,6,0,6,0.976923,0.976923,6,39,0.007443,0.006179,0.06096,247 262 450 489 490 516,

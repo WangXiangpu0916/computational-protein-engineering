@@ -1,0 +1,4 @@
+model,alpha,mean_cv_rmse,n_train,seed,features_retained
+onehot,100.0,0.5194664231449537,1732,42,80
+random,0.001,0.5428307500972901,1732,42,320
+pretrained,1.0,0.4155895677110702,1732,42,320

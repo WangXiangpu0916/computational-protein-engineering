@@ -1,0 +1,13 @@
+published_pos,assay_aln_col,candidate_msa_col,mapping,selected,anchor_count,site_class,published_10,published_35,published_55,map_10,map_35,map_55,max_js_bits,high_js_cutoff,high_js,published_diff_10_35,map_diff_10_35,js_bits_10_35,published_diff_10_55,map_diff_10_55,js_bits_10_55,published_diff_35_55,map_diff_35_55,js_bits_35_55
+15,15,247,anchor_agreement,True,11,substitution,S,S,A,S,S,A,0.051273,0.07603664999999986,False,False,False,0.014378,True,True,0.051273,True,True,0.0117
+36,36,270,anchor_agreement,True,11,substitution,V,A,A,V,A,A,0.260085,0.07603664999999986,True,True,True,0.04951,True,True,0.260085,False,False,0.093448
+49,49,284,anchor_agreement,True,11,same_residue,S,T,T,S,S,S,0.132956,0.07603664999999986,True,True,False,0.042693,True,False,0.132956,False,False,0.067738
+52,52,288,unresolved,False,4,all_gap,S,E,S,-,-,-,0.017245,0.07603664999999986,,True,False,0.017245,False,False,0.010869,True,False,0.003291
+52,52,289,unresolved,False,2,same_residue,S,E,S,G,G,G,0.000246,0.07603664999999986,False,True,False,0.000246,False,False,0.0,True,False,0.000246
+92,92,333,anchor_agreement,True,11,substitution,S,T,T,S,T,T,0.529914,0.07603664999999986,True,True,True,0.529914,True,True,0.463075,False,False,0.003314
+109,109,350,anchor_agreement,True,11,substitution,D,N,N,D,N,N,0.067344,0.07603664999999986,False,True,True,0.067344,True,True,0.025923,False,False,0.010003
+114,114,355,anchor_agreement,True,11,same_residue,S,R,R,S,S,S,0.129313,0.07603664999999986,True,True,False,0.047419,True,False,0.129313,False,False,0.037128
+145,147,391,anchor_agreement,True,11,substitution,R,N,N,R,N,N,0.337828,0.07603664999999986,True,True,True,0.337828,True,True,0.317824,False,False,0.000391
+180,182,431,anchor_agreement,True,11,same_residue,V,I,I,V,V,V,0.036247,0.07603664999999986,False,True,False,0.034019,True,False,0.036247,False,False,3.7e-05
+225,227,489,anchor_agreement,True,11,substitution,V,I,V,V,I,V,0.12786,0.07603664999999986,True,True,True,0.12786,False,False,0.007427,True,True,0.075772
+226,228,490,anchor_agreement,True,11,substitution,A,A,S,A,A,S,0.204385,0.07603664999999986,True,False,False,0.00073,True,True,0.191464,True,True,0.204385

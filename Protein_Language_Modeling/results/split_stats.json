@@ -1,0 +1,25 @@
+{
+  "identity_threshold": 0.8,
+  "components": 135,
+  "largest_component": 73,
+  "cross_max_identity": 0.7945736434108527,
+  "median_validation_nearest_train_identity": 0.7248062015503876,
+  "train": {
+    "sequences": 347,
+    "components": 112,
+    "residues": 100521,
+    "X": 11,
+    "min_length": 220,
+    "median_length": 262.0,
+    "max_length": 487
+  },
+  "validation": {
+    "sequences": 39,
+    "components": 23,
+    "residues": 11083,
+    "X": 0,
+    "min_length": 250,
+    "median_length": 259.0,
+    "max_length": 418
+  }
+}

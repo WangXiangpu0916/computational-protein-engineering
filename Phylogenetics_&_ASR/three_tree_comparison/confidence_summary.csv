@@ -1,0 +1,11 @@
+rule,group,sites,low_sites,low_fraction,median_min_map_pp,median_neighbor_mean
+min_MAP_below_0.7,variable,10,7,0.7,0.564,0.92315
+min_MAP_below_0.7,invariant,250,28,0.112,0.999,0.92005
+min_MAP_below_0.8,variable,10,10,1.0,0.564,0.92315
+min_MAP_below_0.8,invariant,250,40,0.16,0.999,0.92005
+min_MAP_below_0.9,variable,10,10,1.0,0.564,0.92315
+min_MAP_below_0.9,invariant,250,52,0.208,0.999,0.92005
+max_alternate_at_least_0.2,variable,10,10,1.0,0.564,0.92315
+max_alternate_at_least_0.2,invariant,250,28,0.112,0.999,0.92005
+neighbor_mean_bottom_quartile,variable,10,4,0.4,0.564,0.92315
+neighbor_mean_bottom_quartile,invariant,250,61,0.244,0.999,0.92005

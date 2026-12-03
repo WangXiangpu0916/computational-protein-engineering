@@ -1,0 +1,11 @@
+{
+  "metric": "frequency NLL minus best model NLL at MASK positions",
+  "components": 23,
+  "draws": 5000,
+  "seed": 42,
+  "mean_gain_nats": 0.5284266140709407,
+  "percentile_95": [
+    0.262983556649291,
+    0.8710109458273265
+  ]
+}

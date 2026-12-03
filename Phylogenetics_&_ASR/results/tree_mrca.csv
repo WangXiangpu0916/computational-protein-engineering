@@ -1,0 +1,4 @@
+tree_1based,tips,unique_tips,LCC_tip,TfCut2_tip,newick_mrca_label,internal_preorder_1based,node_with_tip_offset,paper_id,descendant_tips
+10,397,397,sp_G9BY57_PETH_UNKP,tr_E5BBQ3_E5BBQ3_THEFU,Node146/95.7/89,146,543,10_543,97
+35,397,397,sp_G9BY57_PETH_UNKP,tr_E5BBQ3_E5BBQ3_THEFU,Node45/96.5/97,45,442,35_442,91
+55,397,397,sp_G9BY57_PETH_UNKP,tr_E5BBQ3_E5BBQ3_THEFU,Node150/92.4/93,150,547,55_547,97

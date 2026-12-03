@@ -1,0 +1,16 @@
+seqfile = extant.phy
+treefile = tree.nwk
+outfile = ml.txt
+noisy = 3
+verbose = 2
+runmode = 0
+seqtype = 2
+model = 2
+aaRatefile = lg.dat
+clock = 0
+fix_blength = 2
+fix_alpha = 0
+alpha = 0.5
+ncatG = 4
+RateAncestor = 1
+cleandata = 0
