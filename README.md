@@ -1,19 +1,19 @@
 # Computational protein engineering
 
-本仓库研究突变如何影响蛋白质适应度，以及序列信息能在多大程度上预测酶活性。研究使用两类适应度景观（NK 模拟景观和 GB1 结合筛选），以及角质酶家族的序列、系统发育树和已发表的 PET 水解活性测量。
+How does the effect of a mutation depend on the surrounding sequence, and how well can sequence alone predict enzyme activity? The studies here use simulated NK landscapes, a four-site GB1 binding assay, and cutinase sequences, phylogenies and published measurements of poly(ethylene terephthalate) (PET) hydrolysis.
 
-## 适应度景观与突变外推
+## Fitness landscapes and prediction across mutational distances
 
-- **NK 适应度预测。** 用单、双突变体训练岭回归和随机森林，再预测三突变体。岭回归在可加景观（K = 0）上几乎精确地预测了三突变体的适应度。在含位点相互作用的景观（K = 3）上，两种模型的三突变预测误差均高于同层留出误差。[NK 研究说明](fitness_landscapes/nk/README.md)
-- **单突变图与局部峰。** 在相同的 46,656 个基因型上穷举单突变邻居。K = 0 景观只有一个适应度高于全部邻居的基因型，K = 3 景观有 275 个这样的局部峰。[局部峰统计](fitness_landscapes/nk/results/local_peak_counts.csv)
-- **邻域采样与粗糙度。** 在 K = 3 景观上，每次抽取 1,000 个基因型，两种采样策略平均都覆盖了约 102 个高粗糙度节点。围绕四个亲本集中采样保留了更多单突变邻居，最终平均识别出约 56 个目标节点，均匀采样约为 17 个。[采样与识别结果](fitness_landscapes/nk/results/global_recall.csv)
-- **GB1 适应度外推。** 在四位点结合筛选中，预训练 ESM-2 在单、双突变留出集上的均方根误差最低。外推至三、四突变体时，位点独热编码的误差均低于预训练模型。[GB1 研究说明](fitness_landscapes/gb1/README.md)
+- **Predicting fitness on NK landscapes.** Ridge regression trained on single and double mutants predicted triple-mutant fitness almost exactly on the additive landscape (K = 0). On the landscape with interacting sites (K = 3), both ridge regression and a random forest made larger errors on triple mutants than on held-out single and double mutants. [NK prediction study](fitness_landscapes/nk/README.md)
+- **Counting local fitness peaks.** Enumerating all single-mutation neighbours of the same 46,656 genotypes identified one strict local peak at K = 0 and 275 at K = 3. [Local peak counts](fitness_landscapes/nk/results/local_peak_counts.csv)
+- **Sampling local roughness.** At K = 3, uniform sampling and sampling around four parents each captured about 102 high-roughness genotypes per 1,000 sampled. Sampling around parents retained more neighbouring pairs and identified about 56 of those genotypes from the sample, compared with 17 under uniform sampling. [Sampling and recovery rates](fitness_landscapes/nk/results/global_recall.csv)
+- **Extrapolating GB1 binding fitness.** Pretrained ESM-2 gave the lowest root mean squared error on held-out single and double mutants in the four-site assay. Positional one-hot encoding gave lower errors than pretrained ESM-2 on both triple and quadruple mutants. [GB1 prediction study](fitness_landscapes/gb1/README.md)
 
-## 角质酶祖先序列重建
+## Ancestral sequence reconstruction in cutinases
 
-- **系统发育树对祖先推断的影响。** 在第 10、35、55 棵发表树上分别重建 LCC 与 TfCut2 的最近共同祖先。三条重建序列共有 260 个残基位置，其中 10 个位置的推断随树而变。在树 35 上，28 个可定位的实验替代残基中有 26 个位列后验概率前两名，但后验支持相近的替代残基可对应不同的实测水解活性。[祖先重建与活性对照](cutinase_asr/README.md)
+- **How tree choice affects ancestral inference.** Reconstructions of the most recent common ancestor of LCC and TfCut2 on published trees 10, 35 and 55 retained 260 common residue positions. The inferred amino acid varied across trees at 10 of them. On tree 35, 26 of 28 mapped experimental alternatives ranked first or second by posterior probability. Alternatives with similar posterior support differed in measured hydrolysis activity. [Ancestral reconstructions and activity measurements](cutinase_asr/README.md)
 
-## 角质酶序列建模与 PET 水解活性预测
+## Cutinase sequence models and PET hydrolysis
 
-- **家族掩码语言模型。** 从随机权重训练角质酶 Transformer，在按序列相似性整组留出的蛋白质上评估残基恢复。模型正确预测了 32.31% 的被掩盖残基，按训练集氨基酸频率预测的基线为 10.94%。[模型训练与评估](cutinase_models/README.md)
-- **序列表征与活性预测。** 在 195 条实验记录上比较位点独热编码、LASE、家族编码器和 ESM-2。按完整序列分组留出时，独热编码的平均均方根误差最低。使用训练后的家族编码器时，保留各残基的同源位置比采用全蛋白均值池化得到的预测误差更低。[表征比较、活性预测与池化实验](cutinase_models/pet_activity/README.md)
+- **Learning residue preferences within the family.** A cutinase Transformer trained from random initial weights recovered 32.31% of masked residues in held-out sequence-similarity groups. A baseline using amino acid frequencies from the training set recovered 10.94%. [Masked language model training and evaluation](cutinase_models/README.md)
+- **Predicting activity from sequence.** Across 195 experimental records, positional one-hot encoding gave the lowest mean root mean squared error when all records for a given sequence were held out together. For the trained family encoder, retaining homologous residue positions gave lower error than averaging over the whole protein. The comparison also includes LASE and ESM-2. [Activity prediction and pooling experiments](cutinase_models/pet_activity/README.md)

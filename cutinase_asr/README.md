@@ -2,17 +2,17 @@
 
 ## Research Background
 
-LCC 与 TfCut2 的最近共同祖先可以在不同候选系统发育树上重建。本研究首先比较三棵树推断出的祖先残基和后验概率，再将重建结果与已发表祖先及其替代构建体的 PET 水解活性对应。[Vongsouthi 等的祖先重建与活性实验](https://doi.org/10.1126/sciadv.ads8318) · [发表数据版本](https://github.com/RSCJacksonLab/cutinase_lase/tree/298c67c8ea5153010265893aa9a72f1682f013f5/data)
+How does the choice of phylogenetic tree affect the inferred sequence of the most recent common ancestor of LCC and TfCut2? We compared ancestral residues and their posterior probabilities across three candidate trees, then related those inferences to published PET hydrolysis measurements for ancestral constructs and their single-residue variants. [Ancestral reconstructions and activity assays from Vongsouthi et al.](https://doi.org/10.1126/sciadv.ads8318) · [Published data revision](https://github.com/RSCJacksonLab/cutinase_lase/tree/298c67c8ea5153010265893aa9a72f1682f013f5/data)
 
 ## Methods
 
-输入包括 397 条现存角质酶的 753 列比对，以及 100 棵发表树中的第 10、35、55 棵。对每棵树，先核对 LCC 与 TfCut2 的最近共同祖先及其后代集合。随后用 CodeML 4.9j 固定发表的拓扑和枝长，采用 LG 替换矩阵与四类离散 Gamma 速率，并逐树估计形状参数 α。每列取边际后验概率最高的氨基酸。
+The inputs were a 753-column alignment of 397 extant cutinases and trees 10, 35 and 55 from the 100 published trees. For each tree, we verified the node corresponding to the most recent common ancestor of LCC and TfCut2 and identified its descendants. CodeML 4.9j used the published topology and branch lengths, the LG substitution matrix and four discrete gamma rate categories. We estimated the gamma shape parameter α separately for each tree and selected the amino acid with the highest marginal posterior probability in each column.
 
-祖先在某一列是否存在残基，由二元最简约法单独判定。只有当“存在”状态的变化代价严格低于“缺口”状态时，才保留该列。[原始比对与候选树集](../raw_data/cutinase/) · [树与节点](results/tree_mrca.csv) · [CodeML 配置](codeml.ctl)
+We inferred the presence of an ancestral residue separately by binary parsimony. We retained a column only when assigning a residue had a strictly lower parsimony cost than assigning a gap. [Source alignment and candidate trees](../raw_data/cutinase/) · [Trees and ancestral nodes](results/tree_mrca.csv) · [CodeML settings](codeml.ctl)
 
-发表亲本取活性 CSV 中含起始 M 的序列。对于 `55_547`，发表 FASTA 的同名记录对应二硫键构建体，CSV 保留 N206/S253 的亲本。先用全局 BLOSUM62 比对比较各重建与发表序列，再用两个比对间共有的 11 个现存构建体逐列投票，用所有等分最优全局比对核对有分歧的映射。对三个 20 状态后验分别归一化后计算成对 Jensen–Shannon 散度。活性取作者在 60 °C、16 h 条件下报告的对照扣除、缩放 A₂₆₀，按样本保留三次技术重复。[发表参照](results/ancestor_references.fasta) · [坐标映射](results/coordinate_map.csv) · [亲本读数](results/parent_activity.csv)
+For the published parents, we used the sequences with an initial methionine from the activity CSV. The published FASTA entry named `55_547` represents a disulfide construct, whereas the CSV gives the parent with N206/S253. We compared each reconstruction with its published sequence by global BLOSUM62 alignment. To map columns across the two alignments, we used the votes of 11 extant constructs present in both and checked disputed mappings against all equally optimal global alignments. We normalised each tree's 20-state posterior distribution before calculating pairwise Jensen–Shannon divergence. For activity, we retained all three technical replicates per sample of the published control-subtracted, scaled A₂₆₀ measured after 16 h at 60 °C. [Published reference sequences](results/ancestor_references.fasta) · [Coordinate map](results/coordinate_map.csv) · [Parent activity measurements](results/parent_activity.csv)
 
-**复现。** 在本目录运行以下 PowerShell 命令。已有逐树后验时，从 `compare_ancestors.py` 开始。完整重建需要 PAML 4.9j 的 CodeML 可执行文件和同版本的 `dat/lg.dat`。示例从环境变量读取两者路径，每棵树使用独立的中间目录。下游分析使用 Biopython、NumPy、pandas 和 Matplotlib。[PAML 4.9j 发布包](https://github.com/abacus-gene/paml/releases/download/releases-prior-to-v4.10/paml4.9j.tgz)
+**Reproduction.** Run the PowerShell commands below from this directory. The archived per-tree posteriors allow the analysis to start at `compare_ancestors.py`. Full reconstruction requires the CodeML executable from PAML 4.9j and the matching `dat/lg.dat`. The commands read both paths from environment variables and use a separate working directory for each tree. Downstream analyses use Biopython, NumPy, pandas and Matplotlib. [PAML 4.9j release](https://github.com/abacus-gene/paml/releases/download/releases-prior-to-v4.10/paml4.9j.tgz)
 
 ```powershell
 foreach ($tree in 10, 35, 55) {
@@ -26,26 +26,26 @@ python plot_assays.py
 
 ## Results
 
-| 树 | 祖先节点 | 后代叶数 | 拟合 α | 对数似然 | 与发表参照全长一致率 |
+| Tree | Ancestral node | Descendant tips | Fitted α | Log likelihood | Full-length identity to published reference |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | [10](results/tree_10/) | 543 | 97 | 0.76143 | −83564.119393 | 97.34% |
 | [35](results/tree_35/) | 442 | 91 | 0.74436 | −83519.825209 | 95.44% |
 | [55](results/tree_55/) | 547 | 97 | 0.73812 | −83555.844433 | 96.58% |
 
-三棵树都保留同样的 260 列，第 288 列的存在状态代价平局。三条重建序列在 10 个位置出现替换，三对树分别相差 7、7、6 个残基。对每一列取三棵树中最低的首选残基后验概率。10 个变化列的这一数值的中位数为 0.564，其余 250 列为 0.999。Tree 35 的重建与发表序列全局比对后，263 列中有 251 列相同，另有 7 处替换和 5 个单侧缺口列。[全长一致率](results/published_comparisons.csv) · [三条重建序列](results/ancestors_753.fasta) · [两两差异](results/pairwise_distances.csv) · [置信度统计](results/confidence_summary.csv)
+All three trees retained the same 260 columns. At column 288, the parsimony costs for presence and absence were equal. The reconstructions differed at 10 positions, with pairwise differences of 7, 7 and 6 residues. For each column, we took the lowest posterior probability assigned to a tree's top residue across the three trees. The median of this minimum was 0.564 at the 10 variable columns and 0.999 at the other 250. The global alignment of the tree 35 reconstruction to its published reference contained 251 matches across 263 columns, with 7 substitutions and 5 columns containing a gap in one sequence. [Full-length identities](results/published_comparisons.csv) · [Reconstructed sequences](results/ancestors_753.fasta) · [Pairwise differences](results/pairwise_distances.csv) · [Posterior support summary](results/confidence_summary.csv)
 
-三个发表祖先共有 11 个替换位置，其中 10 个定位至重建中的同源列。7 个位置重现了三条发表序列的残基模式，另有 2 个位置的首选残基相同，但最大成对散度超过共同残基列的第 95 百分位（0.07604 bit）。发表位置 52 对应的候选列为 288 或 289，因此未纳入已定位位点的计数。[逐列后验比较](results/homologous_sites.csv) · [发表替换及候选列](results/published_substitutions.csv)
+The three published ancestral sequences varied at 11 positions, of which 10 mapped to homologous columns in the reconstructions. Seven positions reproduced the residue pattern across the three published sequences. At two further positions, all trees favoured the same residue, but their maximum pairwise divergence exceeded the 95th percentile for columns with a shared residue (0.07604 bits). Published position 52 had two candidate mappings, columns 288 and 289, and was excluded from the mapped-site count. [Column-level posterior comparisons](results/homologous_sites.csv) · [Published substitutions and candidate columns](results/published_substitutions.csv)
 
-![发表祖先的替换位点、重建残基及跨树后验散度](figures/published_sites.png)
+![Substitutions in the published ancestors, reconstructed residues and posterior divergence across trees](figures/published_sites.png)
 
-在 `35_442` 的 29 个单点替代构建体中，28 个实验替代残基可定位，Tree 35 将其中 7 个排第一、19 个排第二、2 个排第三。29 个构建体中有 27 个实测活性均值低于亲本，差值中位数为 −0.151。替代残基后验与相对亲本活性差值的描述性 Spearman ρ 为 −0.304。同为第二候选的 S15A（后验 0.432）和 I225V（0.437）分别给出 0.376 和 0.197 的缩放 A₂₆₀，亲本均值为 0.369。[实验替代残基、后验与读数](results/tested_alternates.csv) · [活性与后验图](figures/alternate_activity.png)
+Of 29 single-substitution variants of `35_442`, 28 could be mapped. On tree 35, 7 of the mapped alternatives ranked first by posterior probability, 19 ranked second and 2 ranked third. Across all 29 constructs, 27 had lower mean measured activity than the parent. The median difference from the parent was −0.151. The descriptive Spearman correlation between the alternative's posterior probability and its activity difference from the parent was −0.304. Two second-ranked alternatives, S15A (posterior 0.432) and I225V (0.437), gave scaled A₂₆₀ values of 0.376 and 0.197, respectively. The parent mean was 0.369. [Tested alternatives, posteriors and measurements](results/tested_alternates.csv) · [Activity versus posterior support](figures/alternate_activity.png)
 
 ## Findings and Limitations
 
-树间替换集中在至少一个系统发育背景下后验较分散的位置。后验支持相近的替代残基对应了不同的实测活性。后验概率量化的是给定树和模型下对残基状态的支持。
+Positions at which the trees inferred different residues tended to have weaker support for the top residue on at least one tree. Alternatives with similar posterior support had different measured activities. The posterior quantifies support for a residue state conditional on the tree and substitution model.
 
-### 解释边界
+### Scope of interpretation
 
-三棵树共享一个比对，同时在拓扑、枝长、拟合速率参数及部分后代组成上存在差异，无法由三次重建分解各因素的贡献。
+The three trees share an alignment but differ in topology, branch lengths, fitted rate parameters and, in some cases, descendant membership. These factors vary together across the three reconstructions, so their individual contributions cannot be estimated here.
 
-全长一致率含缺口列，祖先长度依赖所用的存在性规则。连续 S 区有多个等分最优排列，逐树后验表记录首个最优比对的坐标。跨实验解读采用现存蛋白锚定的坐标表，其中发表位置 R114 对应原比对第 355 列。活性来自发表构建体，三条计算重建序列缺少直接测量。技术重复的 SEM 衡量同一构建体读数的精度。
+Full-length identity includes gap columns, and ancestral length depends on the residue-presence rule. A run of serines admits equally optimal alignments. Per-tree posterior tables use coordinates from the first optimum. Comparisons with the activity assay use coordinates anchored by extant proteins, which map published R114 to column 355 of the original alignment. Activity was measured for the published constructs. The three computational reconstructions have no direct activity measurements. The standard error across technical replicates describes measurement precision for a given construct.
