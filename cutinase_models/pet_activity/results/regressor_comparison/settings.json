@@ -1,0 +1,25 @@
+{
+  "rf": {
+    "n_estimators": 300,
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "min_samples_split": 0.01,
+    "min_samples_leaf": 0.005,
+    "criterion": "squared_error",
+    "bootstrap": true
+  },
+  "seed": "5200 + 5 * (repeat - 1) + outer_fold (both one-based)",
+  "fold_source": "functional_prediction/outer_splits.csv",
+  "records": 195,
+  "sequence_groups": 194,
+  "paired_oof_rows": 13650,
+  "ridge_repeat_metrics_verified": 350,
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.11.2"
+  }
+}
