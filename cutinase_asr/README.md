@@ -43,9 +43,3 @@ Of 29 single-substitution variants of `35_442`, 28 could be mapped. On tree 35, 
 ## Findings and Limitations
 
 Positions at which the trees inferred different residues tended to have weaker support for the top residue on at least one tree. Alternatives with similar posterior support had different measured activities. The posterior quantifies support for a residue state conditional on the tree and substitution model.
-
-### Scope of interpretation
-
-The three trees share an alignment but differ in topology, branch lengths, fitted rate parameters and, in some cases, descendant membership. These factors vary together across the three reconstructions, so their individual contributions cannot be estimated here.
-
-Full-length identity includes gap columns, and ancestral length depends on the residue-presence rule. A run of serines admits equally optimal alignments. Per-tree posterior tables use coordinates from the first optimum. Comparisons with the activity assay use coordinates anchored by extant proteins, which map published R114 to column 355 of the original alignment. Activity was measured for the published constructs. The three computational reconstructions have no direct activity measurements. The standard error across technical replicates describes measurement precision for a given construct.
