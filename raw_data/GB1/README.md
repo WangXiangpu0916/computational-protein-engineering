@@ -1,9 +1,9 @@
 # GB1 four-site experimental landscape
 
-| File | Source | SHA-256 |
-| --- | --- | --- |
-| `gb1.csv` | [Sandhu et al. benchmark input at commit 5a292d0](https://raw.githubusercontent.com/RSCJacksonLab/nk-ml/5a292d05dd18af21caf2f2d5a9ec61632ba167e8/data/experimental_datasets/gb1.csv) | `8c0b9311cb6e0bedad65a180e13b390609067364dc57086ad863b8aef43293ec` |
-| `elife-16965-supp1-v4.xlsx` | [Wu et al., original measured table](https://cdn.elifesciences.org/articles/16965/elife-16965-supp1-v4.xlsx) | `ac9a16295cd24110ad3ef4bcc57741f023ff9f3f5c3d9f5fdc0a94b996dca9b7` |
+| File | Source |
+| --- | --- | 
+| `gb1.csv` | [Sandhu et al. benchmark input at commit 5a292d0](https://raw.githubusercontent.com/RSCJacksonLab/nk-ml/5a292d05dd18af21caf2f2d5a9ec61632ba167e8/data/experimental_datasets/gb1.csv) | 
+| `elife-16965-supp1-v4.xlsx` | [Wu et al., original measured table](https://cdn.elifesciences.org/articles/16965/elife-16965-supp1-v4.xlsx) |
 
 `reference.fasta` records the 56-residue GB1 assay domain. Wu et al. used the Olson et al. template, whose second residue is Q. Positions 39, 40, 41 and 54 are V, D, G and V in the reference. The full-domain inputs contain residues 1–56 and exclude the display linker and tag. [Wu et al., Figure 1 supplement 1B](https://doi.org/10.7554/eLife.16965.004) · [Olson et al., sequence axis in Figure 7B](https://escholarship.org/content/qt984667bg/qt984667bg.pdf#page=24)
 
